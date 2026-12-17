@@ -43,7 +43,7 @@ namespace SpaceDefence.Tests
         public LevelTestWorld()
         {
             DiContainer container = new DiContainer();
-            LevelAnchors anchors = new LevelAnchors(new Vector3(1f, 0f, -5.6f), new Vector3(0f, 9.6f, -14.6f));
+            LevelAnchors anchors = new LevelAnchors(new Vector3(1f, 0f, -5.6f), new Vector3(0f, 9.6f, -14.6f), new[] { -0.24f, 0.24f });
             container.BindInstance(anchors);
 
             Route = new RouteService(LevelConfig);

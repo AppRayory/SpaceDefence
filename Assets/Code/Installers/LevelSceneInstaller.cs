@@ -72,7 +72,8 @@ namespace SpaceDefence.Installers
             Container.BindInstance(_monoServices.ProjectilesRoot).WithId(ProjectileService.RootId);
             Container.BindInstance(new LevelAnchors(
                 _monoServices.TurretView.transform.position,
-                _monoServices.CameraView.transform.position));
+                _monoServices.CameraView.transform.position,
+                _monoServices.TurretView.GetBarrelOffsets()));
         }
 
         private void InstallServices()

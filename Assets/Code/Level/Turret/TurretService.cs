@@ -11,6 +11,8 @@ namespace SpaceDefence.Turret
 {
     public sealed class TurretService : ITurretService, IUpdatable
     {
+        private const float MinConvergenceDistance = 4f;
+
         private readonly TurretConfig _turretConfig;
         private readonly LevelAnchors _anchors;
         private readonly AimProjector _aimProjector;
@@ -22,6 +24,7 @@ namespace SpaceDefence.Turret
         private float _yaw;
         private float _targetYaw;
         private float _cooldown;
+        private int _barrelIndex;
 
         public bool IsActive { get; private set; }
         public bool IsFiring => IsActive && _input.IsHolding;
@@ -63,6 +66,7 @@ namespace SpaceDefence.Turret
         public void ResetFire()
         {
             _cooldown = 0f;
+            _barrelIndex = 0;
             SetTarget(null);
         }
 
@@ -72,8 +76,8 @@ namespace SpaceDefence.Turret
                 SetTargetYaw(_aimProjector.GetAimPoint(_input.ScreenPosition));
 
             _yaw = Mathf.LerpAngle(_yaw, _targetYaw, 1f - Mathf.Exp(-_turretConfig.RotationSharpness * deltaTime));
-            UpdateFire(deltaTime);
             UpdateAimLine();
+            UpdateFire(deltaTime);
         }
 
         private void SetTargetYaw(Vector3 worldPosition)
@@ -97,9 +101,17 @@ namespace SpaceDefence.Turret
                 return;
 
             _cooldown += _turretConfig.FireInterval;
-            Vector3 muzzlePosition = _anchors.TurretPosition + AimDirection * _turretConfig.MuzzleDistance;
-            _projectiles.Spawn(_turretConfig.Projectile, muzzlePosition, AimDirection);
-            _events.SendMessage(new OnShotFiredGameEvent());
+            Fire();
+        }
+
+        private void Fire()
+        {
+            Vector3 barrelOffset = Vector3.Cross(Vector3.up, AimDirection) * _anchors.BarrelOffsets[_barrelIndex];
+            Vector3 muzzlePosition = _anchors.TurretPosition + AimDirection * _turretConfig.MuzzleDistance + barrelOffset;
+            Vector3 aimPosition = _anchors.TurretPosition + AimDirection * Mathf.Max(AimLength, MinConvergenceDistance);
+            _projectiles.Spawn(_turretConfig.Projectile, muzzlePosition, (aimPosition - muzzlePosition).normalized);
+            _events.SendMessage(new OnShotFiredGameEvent(_barrelIndex));
+            _barrelIndex = (_barrelIndex + 1) % _anchors.BarrelOffsets.Count;
         }
 
         private void UpdateAimLine()
