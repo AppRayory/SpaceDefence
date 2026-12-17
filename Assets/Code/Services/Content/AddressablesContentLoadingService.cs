@@ -18,6 +18,7 @@ namespace SpaceDefence.Content
                 }
 
                 Debug.LogError($"AddressablesContentLoadingService: cannot load '{key}'. Check its address in the Configs group.");
+                Addressables.Release(handle);
                 onFailed.Invoke();
             };
         }

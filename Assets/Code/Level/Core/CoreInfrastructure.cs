@@ -1,3 +1,4 @@
+using SpaceDefence.Audio;
 using SpaceDefence.Chain;
 using SpaceDefence.Outcome;
 using SpaceDefence.PlayerInput;
@@ -17,6 +18,7 @@ namespace SpaceDefence.Core
         private readonly ProjectileService _projectiles;
         private readonly LevelOutcomeService _outcome;
         private readonly IVfxService _vfx;
+        private readonly IAudioService _audio;
 
         public CoreInfrastructure(
             IUpdaterService updater,
@@ -25,7 +27,8 @@ namespace SpaceDefence.Core
             TurretService turret,
             ProjectileService projectiles,
             LevelOutcomeService outcome,
-            IVfxService vfx)
+            IVfxService vfx,
+            IAudioService audio)
         {
             _updater = updater;
             _input = input;
@@ -34,6 +37,7 @@ namespace SpaceDefence.Core
             _projectiles = projectiles;
             _outcome = outcome;
             _vfx = vfx;
+            _audio = audio;
         }
 
         public void Initialize()
@@ -43,9 +47,9 @@ namespace SpaceDefence.Core
 
             _updater.Register(_input);
             _updater.Register(_chain);
+            _updater.Register(_outcome);
             _updater.Register(_turret);
             _updater.Register(_projectiles);
-            _updater.Register(_outcome);
         }
 
         public void ResetLevel()
@@ -53,6 +57,7 @@ namespace SpaceDefence.Core
             _projectiles.DespawnAll();
             _chain.DespawnAll();
             _vfx.StopAll();
+            _audio.StopAll();
             _turret.ResetFire();
             _outcome.ResetOutcome();
         }

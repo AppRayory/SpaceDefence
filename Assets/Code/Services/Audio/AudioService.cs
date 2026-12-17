@@ -23,14 +23,24 @@ namespace SpaceDefence.Audio
 
         public void Play(SoundId id)
         {
-            foreach (SoundEntry entry in _configsLoadingService.Configs.Audio.Entries)
+            IReadOnlyList<SoundEntry> entries = _configsLoadingService.Configs.Audio.Entries;
+            for (int index = 0; index < entries.Count; index++)
             {
+                SoundEntry entry = entries[index];
                 if (entry.Id == id)
                 {
                     Play(entry);
                     return;
                 }
             }
+        }
+
+        public void StopAll()
+        {
+            foreach (AudioSource source in _sources)
+                source.Stop();
+
+            _lastPlayTimes.Clear();
         }
 
         private void Play(SoundEntry entry)

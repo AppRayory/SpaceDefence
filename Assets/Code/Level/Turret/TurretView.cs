@@ -29,7 +29,7 @@ namespace SpaceDefence.Turret
 
         private void OnDestroy()
         {
-            _events?.RemoveListener<OnShotFiredGameEvent>(OnShotFired);
+            _events.RemoveListener<OnShotFiredGameEvent>(OnShotFired);
         }
 
         private void LateUpdate()

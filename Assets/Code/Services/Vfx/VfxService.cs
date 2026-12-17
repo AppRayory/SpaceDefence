@@ -18,6 +18,7 @@ namespace SpaceDefence.Vfx
         private readonly Dictionary<VfxId, VfxEntry> _entries = new Dictionary<VfxId, VfxEntry>();
         private readonly Dictionary<VfxId, Stack<VfxInstance>> _pools = new Dictionary<VfxId, Stack<VfxInstance>>();
         private readonly List<VfxInstance> _active = new List<VfxInstance>();
+        private readonly Action<VfxInstance> _release;
 
         public VfxService(
             IConfigsLoadingService configsLoadingService,
@@ -29,6 +30,7 @@ namespace SpaceDefence.Vfx
             _events = events;
             _container = container;
             _root = root;
+            _release = Release;
         }
 
         public void Initialize()
@@ -46,7 +48,7 @@ namespace SpaceDefence.Vfx
             Stack<VfxInstance> pool = _pools[id];
             VfxInstance instance = pool.Count > 0 ? pool.Pop() : Create(_entries[id]);
             _active.Add(instance);
-            instance.Play(id, position, text, Release);
+            instance.Play(id, position, text, _release);
         }
 
         public void StopAll()

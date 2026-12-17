@@ -8,7 +8,6 @@ namespace SpaceDefence.PlayerInput
         event Action HoldStarted;
 
         bool IsHolding { get; }
-
         Vector2 ScreenPosition { get; }
 
         void SetEnabled(bool isEnabled);

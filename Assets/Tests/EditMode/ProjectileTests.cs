@@ -47,7 +47,16 @@ namespace SpaceDefence.Tests
                 _world.Projectiles.OnUpdate(0.05f);
 
             Assert.AreEqual(21, head.HitPoints);
+            for (int index = 1; index < _world.Chain.Modules.Count; index++)
+                Assert.AreEqual(_world.Chain.Modules[index].Setup.MaxHitPoints, _world.Chain.Modules[index].HitPoints);
+
             Assert.AreEqual(0, _world.Projectiles.ActiveCount);
+            foreach (Transform projectile in _world.ProjectilesRoot)
+                Assert.IsFalse(projectile.gameObject.activeSelf);
+
+            for (int shot = 0; shot < instanceCount; shot++)
+                _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position, Vector3.forward);
+
             Assert.AreEqual(instanceCount, _world.ProjectilesRoot.childCount);
         }
 
@@ -55,12 +64,38 @@ namespace SpaceDefence.Tests
         public void Projectile_FliesThroughGapOfDestroyedModule()
         {
             ModuleInstance head = _world.Chain.Modules[0];
+            ModuleInstance next = _world.Chain.Modules[1];
+            Vector3 direction = (next.Position - head.Position).normalized;
             _world.Damage(0, 22);
-            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position + Vector3.back * 1f, Vector3.forward);
+            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position - direction * 2f, direction);
 
-            _world.Projectiles.OnUpdate(0.05f);
+            for (int frame = 0; frame < 10; frame++)
+                _world.Projectiles.OnUpdate(0.016f);
 
-            Assert.AreEqual(1, _world.Projectiles.ActiveCount);
+            Assert.AreEqual(21, next.HitPoints);
+            Assert.AreEqual(0, _world.Projectiles.ActiveCount);
+        }
+
+        [TestCase(1)]
+        [TestCase(3)]
+        [TestCase(6)]
+        public void GrazingShotAtMovingModule_DoesNotDependOnFrameRate(int stepCount)
+        {
+            const float Duration = 0.05f;
+            ModuleInstance head = _world.Chain.Modules[0];
+            _world.MoveLeadTo(47.45f);
+            _world.Projectiles.Spawn(
+                ProjectileType.Plasma,
+                new Vector3(1.83138f, 0f, 4.31521f),
+                Quaternion.Euler(0f, 4.793f, 0f) * Vector3.forward);
+
+            for (int step = 0; step < stepCount; step++)
+            {
+                _world.Chain.OnUpdate(Duration / stepCount);
+                _world.Projectiles.OnUpdate(Duration / stepCount);
+            }
+
+            Assert.AreEqual(22, head.HitPoints);
         }
     }
 }

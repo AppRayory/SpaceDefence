@@ -1,5 +1,8 @@
-using SpaceDefence.GameStates;
 using NUnit.Framework;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.GameStates;
+using UnityEngine;
 
 namespace SpaceDefence.Tests
 {
@@ -35,19 +38,44 @@ namespace SpaceDefence.Tests
         }
 
         [Test]
-        public void LastModuleDestroyedAtReactor_IsVictory()
+        public void AllModulesDestroyed_IsVictoryOnce()
         {
-            _world.Damage(3, 16);
-            foreach (int index in new[] { 0, 1, 2, 4, 5 })
-                _world.Damage(index, 22);
-
-            _world.MoveLeadTo(_world.Route.ReactorDistance + 0.1f);
+            DestroyAllExceptLast();
             _world.Damage(6, 22);
-            _world.Outcome.OnUpdate(0.016f);
-            _world.Outcome.OnUpdate(0.016f);
+            _world.Updater.SetRunning(true);
+
+            _world.Updater.Advance(0.05f);
+            _world.Updater.Advance(0.05f);
 
             Assert.IsTrue(_world.Outcome.IsVictory);
             Assert.AreEqual(1, _world.GameStates.SwitchCount);
+        }
+
+        [TestCase(true, TestName = "Last module")]
+        [TestCase(false, TestName = "Head with followers")]
+        public void ModuleShotInFrameOfArrival_IsDefeat(bool isLastModule)
+        {
+            if (isLastModule)
+                DestroyAllExceptLast();
+
+            ModuleInstance lead = _world.Chain.AliveModules[0];
+            _world.MoveLeadTo(_world.Route.ReactorDistance - 0.01f);
+            _world.Damage(lead.Index, 21);
+            _world.Projectiles.Spawn(ProjectileType.Plasma, lead.Position + Vector3.back, Vector3.forward);
+            _world.Updater.SetRunning(true);
+
+            _world.Updater.Advance(0.05f);
+
+            Assert.IsTrue(_world.Outcome.IsFinished);
+            Assert.IsFalse(_world.Outcome.IsVictory);
+        }
+
+        [Test]
+        public void ResetLevel_StopsSoundsOfPreviousRun()
+        {
+            _world.Core.ResetLevel();
+
+            Assert.AreEqual(1, _world.Audio.StopCount);
         }
 
         [Test]
@@ -62,6 +90,13 @@ namespace SpaceDefence.Tests
             _world.Outcome.OnUpdate(0.016f);
 
             Assert.IsFalse(_world.Outcome.IsFinished);
+        }
+
+        private void DestroyAllExceptLast()
+        {
+            _world.Damage(3, 16);
+            foreach (int index in new[] { 0, 1, 2, 4, 5 })
+                _world.Damage(index, 22);
         }
     }
 }

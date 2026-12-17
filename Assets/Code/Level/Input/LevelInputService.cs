@@ -75,7 +75,7 @@ namespace SpaceDefence.PlayerInput
 
             foreach (TouchControl touch in touchscreen.touches)
             {
-                if (!touch.press.wasPressedThisFrame || !touch.press.isPressed)
+                if (!touch.press.isPressed)
                     continue;
 
                 _isMouseHeld = false;

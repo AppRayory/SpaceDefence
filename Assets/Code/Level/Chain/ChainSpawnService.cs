@@ -117,16 +117,17 @@ namespace SpaceDefence.Chain
             if (!module.IsAlive)
                 return;
 
+            int previousSegments = module.View.VisibleSegmentCount;
             bool isDestroyed = module.TakeDamage(damage.Amount, damage.Direction);
             _events.SendMessage(new OnModuleDamagedGameEvent(
                 module.Index,
                 module.Setup.Type,
                 damage.Amount,
                 module.HitPoints,
-                module.Setup.MaxHitPoints,
                 module.Position,
                 damage.Direction,
-                damage.IsBlast));
+                damage.IsBlast,
+                module.View.VisibleSegmentCount < previousSegments));
 
             if (!isDestroyed)
                 return;

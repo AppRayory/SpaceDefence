@@ -6,9 +6,7 @@ namespace SpaceDefence.Chain
     public interface IChainSpawnService
     {
         IReadOnlyList<ModuleInstance> Modules { get; }
-
         IReadOnlyList<ModuleInstance> AliveModules { get; }
-
         float LeadDistance { get; }
 
         void SpawnChain();

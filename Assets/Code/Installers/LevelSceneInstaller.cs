@@ -53,7 +53,7 @@ namespace SpaceDefence.Installers
 
         private void OnDestroy()
         {
-            _gameStates?.UnregisterStates(LevelStates);
+            _gameStates.UnregisterStates(LevelStates);
         }
 
         private void InstallConfigs(ConfigsContainer configs)

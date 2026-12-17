@@ -38,9 +38,6 @@ namespace SpaceDefence.Outcome
 
         private void OnDestroy()
         {
-            if (_events == null)
-                return;
-
             _events.RemoveListener<OnLevelStartedGameEvent>(OnLevelStarted);
             _events.RemoveListener<OnLevelProgressGameEvent>(OnProgress);
             _events.RemoveListener<OnLevelFinishedGameEvent>(OnLevelFinished);

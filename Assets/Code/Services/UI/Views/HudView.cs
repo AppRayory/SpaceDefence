@@ -22,7 +22,6 @@ namespace SpaceDefence.UI
         [SerializeField, Range(0f, 1f)] private float _destroyedAlpha = 0.17f;
 
         private IEventsService _events;
-        private Canvas _canvas;
 
         public override UIViewTypes Type => UIViewTypes.Hud;
 
@@ -30,7 +29,6 @@ namespace SpaceDefence.UI
         private void Construct(IEventsService events)
         {
             _events = events;
-            _canvas = GetComponentInParent<Canvas>(true).rootCanvas;
             _events.AddListener<OnLevelStartedGameEvent>(OnLevelStarted);
             _events.AddListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
             _events.AddListener<OnLevelProgressGameEvent>(OnProgress);
@@ -40,9 +38,6 @@ namespace SpaceDefence.UI
 
         private void OnDestroy()
         {
-            if (_events == null)
-                return;
-
             _events.RemoveListener<OnLevelStartedGameEvent>(OnLevelStarted);
             _events.RemoveListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
             _events.RemoveListener<OnLevelProgressGameEvent>(OnProgress);

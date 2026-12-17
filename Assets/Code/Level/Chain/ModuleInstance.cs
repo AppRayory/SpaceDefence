@@ -17,6 +17,7 @@ namespace SpaceDefence.Chain
         public bool IsAlive { get; private set; }
         public int SpawnVersion { get; private set; }
         public Vector3 Position { get; private set; }
+        public Vector3 PreviousPosition { get; private set; }
         public ModuleView View => _view;
 
         public void Activate(int index, ModuleSetup setup, RoutePose pose, float turn, Action<ModuleInstance> returnToPool)
@@ -31,10 +32,12 @@ namespace SpaceDefence.Chain
             gameObject.SetActive(true);
             _view.ResetView(index);
             SetPose(pose, turn);
+            PreviousPosition = Position;
         }
 
         public void SetPose(RoutePose pose, float turn)
         {
+            PreviousPosition = Position;
             Position = pose.Position;
             _view.SetPose(pose, turn);
         }

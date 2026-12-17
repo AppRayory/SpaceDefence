@@ -22,7 +22,7 @@ namespace SpaceDefence.UI
 
         private void OnDestroy()
         {
-            _events?.RemoveListener<OnGameConfigsLoadedGameEvent>(OnConfigsLoaded);
+            _events.RemoveListener<OnGameConfigsLoadedGameEvent>(OnConfigsLoaded);
         }
 
         private void OnConfigsLoaded(OnGameConfigsLoadedGameEvent message)

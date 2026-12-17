@@ -62,7 +62,7 @@ namespace SpaceDefence.Projectiles
                 Vector3 from = projectile.GroundPosition;
                 projectile.Advance(deltaTime);
 
-                bool hasHit = _hitResolver.TryFindFirst(from, projectile.GroundPosition, out ModuleHit hit);
+                bool hasHit = _hitResolver.TryFindFirstDuringStep(from, projectile.GroundPosition, out ModuleHit hit);
                 if (hasHit)
                 {
                     ProjectileLaunchData launchData = projectile.LaunchData;

@@ -11,7 +11,6 @@ namespace SpaceDefence.Feedback
 {
     public sealed class LevelFeedbackService : IInitializable, IDisposable
     {
-        private const int SegmentCount = 5;
         private const float EffectHeight = 0.8f;
         private const float DamageTextHeight = 2.1f;
 
@@ -67,11 +66,7 @@ namespace SpaceDefence.Feedback
                 _vfx.Play(VfxId.ModuleHit, contactPosition);
             }
 
-            if (message.HitPoints <= 0)
-                return;
-
-            int previousSegments = GetSegmentCount(message.HitPoints + message.Damage, message.MaxHitPoints);
-            if (GetSegmentCount(message.HitPoints, message.MaxHitPoints) >= previousSegments)
+            if (message.HitPoints <= 0 || !message.IsSegmentLost)
                 return;
 
             _audio.Play(SoundId.SegmentLost);
@@ -101,11 +96,6 @@ namespace SpaceDefence.Feedback
         private void OnLevelFinished(OnLevelFinishedGameEvent message)
         {
             _audio.Play(message.IsVictory ? SoundId.Victory : SoundId.Defeat);
-        }
-
-        private static int GetSegmentCount(int hitPoints, int maxHitPoints)
-        {
-            return Mathf.CeilToInt((float)(SegmentCount * hitPoints) / maxHitPoints);
         }
     }
 }

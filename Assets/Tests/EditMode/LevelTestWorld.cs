@@ -6,8 +6,11 @@ using SpaceDefence.Core;
 using SpaceDefence.Events;
 using SpaceDefence.GameStates;
 using SpaceDefence.Outcome;
+using SpaceDefence.PlayerInput;
 using SpaceDefence.Projectiles;
 using SpaceDefence.Route;
+using SpaceDefence.Turret;
+using SpaceDefence.Updater;
 using UnityEditor;
 using UnityEngine;
 using Zenject;
@@ -19,15 +22,19 @@ namespace SpaceDefence.Tests
     {
         private readonly GameObject _modulesRoot = new GameObject("ModulesRoot");
         private readonly GameObject _projectilesRoot = new GameObject("ProjectilesRoot");
+        private readonly GameObject _systemsRoot = new GameObject("SystemsRoot");
 
         public readonly LevelConfig LevelConfig = LoadConfig<LevelConfig>(LevelConfig.CONFIG_NAME);
         public readonly EventsService Events = new EventsService();
         public readonly FakeGameStatesService GameStates = new FakeGameStatesService();
+        public readonly FakeAudioService Audio = new FakeAudioService();
         public readonly RouteService Route;
         public readonly ChainSpawnService Chain;
         public readonly ModuleHitResolver HitResolver;
         public readonly ProjectileService Projectiles;
         public readonly LevelOutcomeService Outcome;
+        public readonly UpdaterService Updater;
+        public readonly CoreInfrastructure Core;
         public readonly List<int> DestroyedIndices = new List<int>();
 
         public Transform ModulesRoot => _modulesRoot.transform;
@@ -36,7 +43,8 @@ namespace SpaceDefence.Tests
         public LevelTestWorld()
         {
             DiContainer container = new DiContainer();
-            container.BindInstance(new LevelAnchors(new Vector3(1f, 0f, -5.6f), new Vector3(0f, 9.6f, -14.6f)));
+            LevelAnchors anchors = new LevelAnchors(new Vector3(1f, 0f, -5.6f), new Vector3(0f, 9.6f, -14.6f));
+            container.BindInstance(anchors);
 
             Route = new RouteService(LevelConfig);
             ModulesConfig modulesConfig = LoadConfig<ModulesConfig>(ModulesConfig.CONFIG_NAME);
@@ -47,8 +55,14 @@ namespace SpaceDefence.Tests
             Outcome = new LevelOutcomeService(Chain, Route, LevelConfig, Events, GameStates);
 
             Events.AddListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
-            Chain.Initialize();
-            Projectiles.Initialize();
+            Updater = _systemsRoot.AddComponent<UpdaterService>();
+            TurretConfig turretConfig = LoadConfig<TurretConfig>(TurretConfig.CONFIG_NAME);
+            LevelInputService input = new LevelInputService(Events);
+            AimProjector aimProjector = new AimProjector(_systemsRoot.AddComponent<Camera>(), turretConfig);
+            TurretService turret = new TurretService(turretConfig, anchors, aimProjector, input, Projectiles, HitResolver, Events);
+            Core = new CoreInfrastructure(Updater, input, Chain, turret, Projectiles, Outcome, new FakeVfxService(), Audio);
+
+            Core.Initialize();
             Chain.SpawnChain();
         }
 
@@ -68,6 +82,7 @@ namespace SpaceDefence.Tests
         {
             Object.DestroyImmediate(_modulesRoot);
             Object.DestroyImmediate(_projectilesRoot);
+            Object.DestroyImmediate(_systemsRoot);
         }
 
         private void OnModuleDestroyed(OnModuleDestroyedGameEvent message)

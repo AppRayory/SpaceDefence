@@ -39,7 +39,7 @@ namespace SpaceDefence.GameStates
         {
             if (_currentState == null || !_currentState.CanSwitchState(stateType))
             {
-                Debug.LogWarning($"GameStatesService: transition {CurrentState} -> {stateType} is not allowed.");
+                Debug.LogError($"GameStatesService: transition {CurrentState} -> {stateType} is not allowed.");
                 return false;
             }
 

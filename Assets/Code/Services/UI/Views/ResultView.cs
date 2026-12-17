@@ -60,7 +60,7 @@ namespace SpaceDefence.UI
         private void OnDestroy()
         {
             _sequence?.Kill();
-            _events?.RemoveListener<OnLevelFinishedGameEvent>(OnLevelFinished);
+            _events.RemoveListener<OnLevelFinishedGameEvent>(OnLevelFinished);
         }
 
         private void OnLevelFinished(OnLevelFinishedGameEvent message)
