@@ -20,10 +20,15 @@ namespace SpaceDefence.UI
         [SerializeField] private Color _defeatColor = Color.red;
         [SerializeField, Min(0f)] private float _appearDuration = 0.25f;
         [SerializeField, Min(0f)] private float _buttonDelay = 0.35f;
+
+        [Tooltip("Keeps the explosion at the reactor in sight before the defeat card appears, seconds.")]
+        [SerializeField, Min(0f)] private float _defeatDelay = 0.6f;
+
         [SerializeField] private float _appearOffset = -90f;
 
         private IEventsService _events;
         private Sequence _sequence;
+        private float _appearDelay;
 
         public override UIViewTypes Type => UIViewTypes.Result;
 
@@ -47,6 +52,7 @@ namespace SpaceDefence.UI
                 .Join(DOTween.To(() => _group.alpha, value => _group.alpha = value, 1f, _appearDuration))
                 .Join(DOTween.To(() => _card.anchoredPosition, value => _card.anchoredPosition = value, Vector2.zero, _appearDuration).SetEase(Ease.OutCubic))
                 .InsertCallback(_buttonDelay, () => _restartButton.interactable = true)
+                .PrependInterval(_appearDelay)
                 .SetUpdate(true);
         }
 
@@ -65,6 +71,7 @@ namespace SpaceDefence.UI
 
         private void OnLevelFinished(OnLevelFinishedGameEvent message)
         {
+            _appearDelay = message.IsVictory ? 0f : _defeatDelay;
             _title.text = message.IsVictory ? _victoryTitle : _defeatTitle;
             _restartBackground.color = message.IsVictory ? _victoryColor : _defeatColor;
         }

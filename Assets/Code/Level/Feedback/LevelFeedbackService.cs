@@ -32,7 +32,7 @@ namespace SpaceDefence.Feedback
             _events.AddListener<OnShotFiredGameEvent>(OnShotFired);
             _events.AddListener<OnModuleDamagedGameEvent>(OnModuleDamaged);
             _events.AddListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
-            _events.AddListener<OnWeakModuleExplodedGameEvent>(OnWeakModuleExploded);
+            _events.AddListener<OnModuleExplodedGameEvent>(OnModuleExploded);
             _events.AddListener<OnReactorAlarmGameEvent>(OnReactorAlarm);
             _events.AddListener<OnLevelFinishedGameEvent>(OnLevelFinished);
         }
@@ -42,7 +42,7 @@ namespace SpaceDefence.Feedback
             _events.RemoveListener<OnShotFiredGameEvent>(OnShotFired);
             _events.RemoveListener<OnModuleDamagedGameEvent>(OnModuleDamaged);
             _events.RemoveListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
-            _events.RemoveListener<OnWeakModuleExplodedGameEvent>(OnWeakModuleExploded);
+            _events.RemoveListener<OnModuleExplodedGameEvent>(OnModuleExploded);
             _events.RemoveListener<OnReactorAlarmGameEvent>(OnReactorAlarm);
             _events.RemoveListener<OnLevelFinishedGameEvent>(OnLevelFinished);
         }
@@ -81,7 +81,7 @@ namespace SpaceDefence.Feedback
                 _audio.Play(SoundId.ModuleDestroyed);
         }
 
-        private void OnWeakModuleExploded(OnWeakModuleExplodedGameEvent message)
+        private void OnModuleExploded(OnModuleExplodedGameEvent message)
         {
             _vfx.Play(VfxId.BlastWave, message.Position + Vector3.up * 0.5f);
             _audio.Play(SoundId.WeakExploded);

@@ -37,7 +37,10 @@ namespace SpaceDefence.GameStates
         {
             _projectiles.DespawnAll();
             if (!_outcome.IsVictory)
+            {
+                _chain.ExplodeLead();
                 _chain.PlayArrivalHop();
+            }
 
             _events.AddListener<OnRestartRequestedGameEvent>(OnRestartRequested);
             _events.SendMessage(new OnLevelFinishedGameEvent(_outcome.IsVictory));

@@ -15,6 +15,8 @@ namespace SpaceDefence.Chain
 
         void SetMoving(bool isMoving);
 
+        void ExplodeLead();
+
         void PlayArrivalHop();
 
         void ApplyDamage(ModuleInstance module, int spawnVersion, int damage, Vector3 direction);

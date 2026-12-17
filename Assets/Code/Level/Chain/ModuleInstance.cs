@@ -49,9 +49,15 @@ namespace SpaceDefence.Chain
             if (HitPoints > 0)
                 return false;
 
+            DestroyModule();
+            return true;
+        }
+
+        public void DestroyModule()
+        {
+            HitPoints = 0;
             IsAlive = false;
             _view.PlayDestroy(Despawn);
-            return true;
         }
 
         public void Despawn()

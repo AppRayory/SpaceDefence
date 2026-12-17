@@ -1,6 +1,7 @@
 using System.Linq;
-using SpaceDefence.Chain;
 using NUnit.Framework;
+using SpaceDefence.Chain;
+using SpaceDefence.Events;
 
 namespace SpaceDefence.Tests
 {
@@ -20,6 +21,19 @@ namespace SpaceDefence.Tests
         public void TearDown()
         {
             _world.Dispose();
+        }
+
+        [Test]
+        public void LeadExplosionAtReactor_LeavesOtherModulesUnharmed()
+        {
+            int explosionCount = 0;
+            _world.Events.AddListener<OnModuleExplodedGameEvent>(_ => explosionCount++);
+
+            _world.Chain.ExplodeLead();
+
+            CollectionAssert.AreEqual(new[] { 0, 22, 22, 16, 22, 22, 22 }, _world.Chain.Modules.Select(module => module.HitPoints));
+            CollectionAssert.AreEqual(new[] { 0 }, _world.DestroyedIndices);
+            Assert.AreEqual(1, explosionCount);
         }
 
         [Test]

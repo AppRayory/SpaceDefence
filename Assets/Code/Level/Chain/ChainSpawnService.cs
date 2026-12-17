@@ -80,6 +80,14 @@ namespace SpaceDefence.Chain
             _isMoving = isMoving;
         }
 
+        public void ExplodeLead()
+        {
+            ModuleInstance lead = _aliveModules[0];
+            lead.DestroyModule();
+            RemoveDestroyed(lead);
+            _events.SendMessage(new OnModuleExplodedGameEvent(lead.Position));
+        }
+
         public void PlayArrivalHop()
         {
             foreach (ModuleInstance module in _aliveModules)
@@ -132,15 +140,20 @@ namespace SpaceDefence.Chain
             if (!isDestroyed)
                 return;
 
-            _aliveModules.Remove(module);
-            _events.SendMessage(new OnModuleDestroyedGameEvent(module.Index, module.Setup.Type, module.Position));
+            RemoveDestroyed(module);
 
             if (module.Setup.NeighbourBlastDamage <= 0)
                 return;
 
-            _events.SendMessage(new OnWeakModuleExplodedGameEvent(module.Position));
+            _events.SendMessage(new OnModuleExplodedGameEvent(module.Position));
             EnqueueBlast(module.Index - 1, module);
             EnqueueBlast(module.Index + 1, module);
+        }
+
+        private void RemoveDestroyed(ModuleInstance module)
+        {
+            _aliveModules.Remove(module);
+            _events.SendMessage(new OnModuleDestroyedGameEvent(module.Index, module.Setup.Type, module.Position));
         }
 
         private void EnqueueBlast(int neighbourIndex, ModuleInstance source)

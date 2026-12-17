@@ -30,4 +30,4 @@ MonoBehaviour:
     PrewarmCount: 2
   - Id: 5
     Prefab: {fileID: 1952391120927833453, guid: fda52b8cf5e0f3b4bbe4bf8132f548c3, type: 3}
-    PrewarmCount: 2
+    PrewarmCount: 5
