@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ed88a6229fb42142b447ff09fb6d060, type: 3}
+  m_Name: VfxConfig
+  m_EditorClassIdentifier: 
+  _entries:
+  - Id: 0
+    Prefab: {fileID: 761538247633469794, guid: 876a3597c406f9045a5520d15d1da3a0, type: 3}
+    PrewarmCount: 5
+  - Id: 1
+    Prefab: {fileID: 6079344834078455524, guid: c8f240ff72555a044a89fd5aa0b871b0, type: 3}
+    PrewarmCount: 3
+  - Id: 2
+    Prefab: {fileID: 7053428963706065933, guid: 6f4d5978eae1d054496a8d8ac802d2f3, type: 3}
+    PrewarmCount: 1
+  - Id: 3
+    Prefab: {fileID: 2605868639914052450, guid: e169765a47df59d42b4856d119db1c61, type: 3}
+    PrewarmCount: 1
+  - Id: 4
+    Prefab: {fileID: 5734638784251579164, guid: 52995d96a914a3b478c0312cfd4a6bc3, type: 3}
+    PrewarmCount: 2
+  - Id: 5
+    Prefab: {fileID: 1952391120927833453, guid: fda52b8cf5e0f3b4bbe4bf8132f548c3, type: 3}
+    PrewarmCount: 2

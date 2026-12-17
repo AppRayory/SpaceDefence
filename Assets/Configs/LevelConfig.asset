@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e10240ec337a3d4282b444b7a6a9ed3, type: 3}
+  m_Name: LevelConfig
+  m_EditorClassIdentifier: 
+  _routePoints:
+  - {x: -13, y: 31}
+  - {x: -7, y: 28}
+  - {x: 0, y: 26}
+  - {x: 5.5, y: 22}
+  - {x: 5, y: 17.5}
+  - {x: 0, y: 14.6}
+  - {x: -4.6, y: 11.6}
+  - {x: -4.4, y: 7.8}
+  - {x: -0.8, y: 5.4}
+  - {x: 2.7, y: 3.2}
+  - {x: 2.9, y: 0.3}
+  - {x: 0.5, y: -1.4}
+  - {x: -1.4, y: -2.7}
+  - {x: -1.75, y: -4.7}
+  _chain: 00000000010000000100000002000000010000000100000001000000
+  _chainSpeed: 0.8
+  _moduleSpacing: 1.5
+  _startHeadDistance: 26
+  _reactorStopOffset: 1.2
+  _dangerStartDistance: 6
+  _dangerFullDistance: 3
+  _waitForFirstTouch: 1

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52322ca901b9ac34c878764d0e065a54, type: 3}
+  m_Name: ProjectilesConfig
+  m_EditorClassIdentifier: 
+  _entries:
+  - Type: 0
+    Prefab: {fileID: 1970601384923847740, guid: ced223d9d32f7e347a572a5bb7589b4f, type: 3}
+    Speed: 34
+    MaxDistance: 34
+    Damage: 1
+    StartHeight: 0.95
+    FlightHeight: 0.75
+    PrewarmCount: 12

@@ -1,0 +1,4 @@
+<linker>
+    <assembly fullname="MoonChain" preserve="all"/>
+    <assembly fullname="Zenject" preserve="all"/>
+</linker>

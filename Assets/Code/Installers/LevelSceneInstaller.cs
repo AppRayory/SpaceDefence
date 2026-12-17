@@ -1,0 +1,101 @@
+using MoonChain.Chain;
+using MoonChain.Configs;
+using MoonChain.Core;
+using MoonChain.Feedback;
+using MoonChain.GameStates;
+using MoonChain.Outcome;
+using MoonChain.PlayerInput;
+using MoonChain.Projectiles;
+using MoonChain.Route;
+using MoonChain.Turret;
+using MoonChain.Updater;
+using UnityEngine;
+using Zenject;
+
+namespace MoonChain.Installers
+{
+    public sealed class LevelSceneInstaller : MonoInstaller
+    {
+        private static readonly GameStateTypes[] LevelStates =
+        {
+            GameStateTypes.InitializeState,
+            GameStateTypes.ChainSpawnState,
+            GameStateTypes.PlayLevelState,
+            GameStateTypes.LevelResultState,
+        };
+
+        [SerializeField] private LevelMonoServicesSettings _monoServices;
+
+        private IGameStatesService _gameStates;
+        private IConfigsLoadingService _configsLoadingService;
+
+        [Inject]
+        private void Construct(IGameStatesService gameStates, IConfigsLoadingService configsLoadingService)
+        {
+            _gameStates = gameStates;
+            _configsLoadingService = configsLoadingService;
+        }
+
+        public override void InstallBindings()
+        {
+            InstallConfigs(_configsLoadingService.Configs);
+            InstallSceneReferences();
+            InstallServices();
+            InstallStates();
+        }
+
+        public override void Start()
+        {
+            base.Start();
+            _gameStates.RegisterStates(Container.ResolveAll<IGameState>());
+            _gameStates.SetDefaultState(GameStateTypes.InitializeState);
+        }
+
+        private void OnDestroy()
+        {
+            _gameStates?.UnregisterStates(LevelStates);
+        }
+
+        private void InstallConfigs(ConfigsContainer configs)
+        {
+            Container.BindInstance(configs.Level);
+            Container.BindInstance(configs.Modules);
+            Container.BindInstance(configs.Turret);
+            Container.BindInstance(configs.Projectiles);
+        }
+
+        private void InstallSceneReferences()
+        {
+            Container.BindInstance(_monoServices.CameraView);
+            Container.BindInstance(_monoServices.CameraView.Camera);
+            Container.BindInstance(_monoServices.ModulesRoot).WithId(ChainSpawnService.RootId);
+            Container.BindInstance(_monoServices.ProjectilesRoot).WithId(ProjectileService.RootId);
+            Container.BindInstance(new LevelAnchors(
+                _monoServices.TurretView.transform.position,
+                _monoServices.CameraView.transform.position));
+        }
+
+        private void InstallServices()
+        {
+            Container.BindInterfacesTo<UpdaterService>().FromInstance(_monoServices.UpdaterService).AsSingle();
+            Container.BindInterfacesTo<RouteService>().AsSingle();
+            Container.Bind<AimProjector>().AsSingle();
+            Container.BindInterfacesAndSelfTo<LevelInputService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ChainSpawnService>().AsSingle();
+            Container.BindInterfacesTo<ModuleHitResolver>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ProjectileService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<TurretService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<LevelOutcomeService>().AsSingle();
+            Container.BindInterfacesTo<LevelFeedbackService>().AsSingle().NonLazy();
+            Container.BindInterfacesTo<CoreInfrastructure>().AsSingle();
+        }
+
+        private void InstallStates()
+        {
+            Container.Bind<IGameState>().To<InitializeState>().AsCached();
+            Container.Bind<IGameState>().To<ChainSpawnState>().AsCached();
+            Container.Bind<IGameState>().To<PlayLevelState>().AsCached();
+            Container.Bind<IGameState>().To<LevelResultState>().AsCached();
+        }
+    }
+}

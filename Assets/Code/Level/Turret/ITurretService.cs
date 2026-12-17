@@ -1,0 +1,23 @@
+using UnityEngine;
+
+namespace MoonChain.Turret
+{
+    public interface ITurretService
+    {
+        bool IsActive { get; }
+
+        bool IsFiring { get; }
+
+        bool HasTarget { get; }
+
+        Vector3 AimDirection { get; }
+
+        float AimLength { get; }
+
+        void SetActive(bool isActive);
+
+        void AimAt(Vector3 worldPosition);
+
+        void ResetFire();
+    }
+}

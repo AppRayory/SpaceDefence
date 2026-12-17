@@ -1,0 +1,66 @@
+using System;
+using MoonChain.Configs;
+using MoonChain.Route;
+using UnityEngine;
+
+namespace MoonChain.Chain
+{
+    public sealed class ModuleInstance : MonoBehaviour
+    {
+        [SerializeField] private ModuleView _view;
+
+        private Action<ModuleInstance> _returnToPool;
+
+        public int Index { get; private set; }
+        public ModuleSetup Setup { get; private set; }
+        public int HitPoints { get; private set; }
+        public bool IsAlive { get; private set; }
+        public int SpawnVersion { get; private set; }
+        public Vector3 Position { get; private set; }
+        public ModuleView View => _view;
+
+        public void Activate(int index, ModuleSetup setup, RoutePose pose, float turn, Action<ModuleInstance> returnToPool)
+        {
+            SpawnVersion++;
+            Index = index;
+            Setup = setup;
+            HitPoints = setup.MaxHitPoints;
+            IsAlive = true;
+            _returnToPool = returnToPool;
+
+            gameObject.SetActive(true);
+            _view.ResetView(index);
+            SetPose(pose, turn);
+        }
+
+        public void SetPose(RoutePose pose, float turn)
+        {
+            Position = pose.Position;
+            _view.SetPose(pose, turn);
+        }
+
+        public bool TakeDamage(int amount, Vector3 direction)
+        {
+            HitPoints = Mathf.Max(0, HitPoints - amount);
+            _view.PlayHit(direction, HitPoints, Setup.MaxHitPoints);
+            if (HitPoints > 0)
+                return false;
+
+            IsAlive = false;
+            _view.PlayDestroy(Despawn);
+            return true;
+        }
+
+        public void Despawn()
+        {
+            if (_returnToPool == null)
+                return;
+
+            Action<ModuleInstance> returnToPool = _returnToPool;
+            _returnToPool = null;
+            IsAlive = false;
+            gameObject.SetActive(false);
+            returnToPool.Invoke(this);
+        }
+    }
+}

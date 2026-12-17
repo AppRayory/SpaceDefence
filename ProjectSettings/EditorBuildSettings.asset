@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/BootstrapScene.unity
+    guid: b2a3c8999e149a443811f03f92cf8b1d
+  - enabled: 1
+    path: Assets/Scenes/LevelScene.unity
+    guid: b18f7445da64f094fb92495d49cc1d33
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: c0294927bb579814fa5d8bf21611fc6a, type: 2}
+  m_UseUCBPForAssetBundles: 0

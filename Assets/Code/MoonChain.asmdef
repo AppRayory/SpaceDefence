@@ -1,0 +1,12 @@
+{
+    "name": "MoonChain",
+    "rootNamespace": "MoonChain",
+    "references": [
+        "Zenject",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
+    ],
+    "autoReferenced": true
+}

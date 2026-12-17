@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3580408b5b853aa428e11a1f06bf7089, type: 3}
+  m_Name: AudioConfig
+  m_EditorClassIdentifier: 
+  _entries:
+  - Id: 0
+    Clip: {fileID: 8300000, guid: fdf176bfe767b904eb8db1d8cd371c8b, type: 3}
+    Volume: 0.16
+    PitchSpread: 0.08
+    MinInterval: 0
+  - Id: 1
+    Clip: {fileID: 8300000, guid: d21cb1b451c8f5b498df8d84f5a7fc8c, type: 3}
+    Volume: 0.34
+    PitchSpread: 0.08
+    MinInterval: 0.08
+  - Id: 2
+    Clip: {fileID: 8300000, guid: 61cf05468c925e7458396338fc5f6a66, type: 3}
+    Volume: 0.38
+    PitchSpread: 0.04
+    MinInterval: 0.05
+  - Id: 3
+    Clip: {fileID: 8300000, guid: 8931c34ee36273740887ba84c4801670, type: 3}
+    Volume: 0.5
+    PitchSpread: 0.05
+    MinInterval: 0.03
+  - Id: 4
+    Clip: {fileID: 8300000, guid: 7f26fdb8151ad6b4b98f43b1dd460292, type: 3}
+    Volume: 0.8
+    PitchSpread: 0
+    MinInterval: 0
+  - Id: 5
+    Clip: {fileID: 8300000, guid: 797ed610254d49742830131de98b7593, type: 3}
+    Volume: 0.4
+    PitchSpread: 0
+    MinInterval: 0
+  - Id: 6
+    Clip: {fileID: 8300000, guid: 67b452309139d5546a5d7302886d102a, type: 3}
+    Volume: 0.65
+    PitchSpread: 0
+    MinInterval: 0
+  - Id: 7
+    Clip: {fileID: 8300000, guid: 9f6dfbd28f313a34a86957fb3162ae29, type: 3}
+    Volume: 0.6
+    PitchSpread: 0
+    MinInterval: 0

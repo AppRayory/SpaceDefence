@@ -1,0 +1,10 @@
+{
+    "name": "MoonChain.Editor",
+    "rootNamespace": "MoonChain.Editor",
+    "references": [
+        "MoonChain"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}
