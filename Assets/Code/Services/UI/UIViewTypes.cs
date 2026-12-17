@@ -1,4 +1,4 @@
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     public enum UIViewTypes
     {

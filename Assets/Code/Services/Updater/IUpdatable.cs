@@ -1,4 +1,4 @@
-namespace MoonChain.Updater
+namespace SpaceDefence.Updater
 {
     public interface IUpdatable
     {

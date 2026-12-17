@@ -1,10 +1,10 @@
-using MoonChain.Chain;
-using MoonChain.Configs;
-using MoonChain.Core;
-using MoonChain.Events;
-using MoonChain.Turret;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.Core;
+using SpaceDefence.Events;
+using SpaceDefence.Turret;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public sealed class ChainSpawnState : IGameState
     {

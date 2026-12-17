@@ -1,8 +1,8 @@
 using System;
-using MoonChain.Content;
+using SpaceDefence.Content;
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     public sealed class ConfigsFacade
     {

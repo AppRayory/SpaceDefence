@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using MoonChain.Configs;
+using SpaceDefence.Configs;
 using UnityEngine;
 using Zenject;
 using Random = UnityEngine.Random;
 
-namespace MoonChain.Audio
+namespace SpaceDefence.Audio
 {
     public sealed class AudioService : MonoBehaviour, IAudioService
     {

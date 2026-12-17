@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
-    [CreateAssetMenu(menuName = "MoonChain/Projectiles Config", fileName = CONFIG_NAME)]
+    [CreateAssetMenu(menuName = "SpaceDefence/Projectiles Config", fileName = CONFIG_NAME)]
     public sealed class ProjectilesConfig : ScriptableObject
     {
         public const string CONFIG_NAME = "ProjectilesConfig";

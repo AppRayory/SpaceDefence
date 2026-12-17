@@ -1,6 +1,6 @@
 using System;
 
-namespace MoonChain.Content
+namespace SpaceDefence.Content
 {
     public interface IContentLoadingService
     {

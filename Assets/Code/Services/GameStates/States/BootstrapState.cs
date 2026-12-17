@@ -1,9 +1,9 @@
-using MoonChain.Configs;
-using MoonChain.Events;
-using MoonChain.Scenes;
-using MoonChain.UI;
+using SpaceDefence.Configs;
+using SpaceDefence.Events;
+using SpaceDefence.Scenes;
+using SpaceDefence.UI;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public sealed class BootstrapState : IGameState
     {

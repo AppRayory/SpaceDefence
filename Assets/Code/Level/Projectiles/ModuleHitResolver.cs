@@ -1,7 +1,7 @@
-using MoonChain.Chain;
+using SpaceDefence.Chain;
 using UnityEngine;
 
-namespace MoonChain.Projectiles
+namespace SpaceDefence.Projectiles
 {
     public sealed class ModuleHitResolver : IModuleHitResolver
     {

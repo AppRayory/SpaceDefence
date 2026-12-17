@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     public sealed class HintView : UIView
     {

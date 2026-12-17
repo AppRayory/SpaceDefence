@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.Vfx
+namespace SpaceDefence.Vfx
 {
     public interface IVfxService
     {

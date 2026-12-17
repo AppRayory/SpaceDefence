@@ -1,7 +1,7 @@
-using MoonChain.Configs;
+using SpaceDefence.Configs;
 using UnityEngine;
 
-namespace MoonChain.Events
+namespace SpaceDefence.Events
 {
     public readonly struct OnModuleDestroyedGameEvent : IGameEventsData
     {

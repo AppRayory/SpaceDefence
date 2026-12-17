@@ -1,7 +1,7 @@
-using MoonChain.Configs;
+using SpaceDefence.Configs;
 using UnityEngine;
 
-namespace MoonChain.Turret
+namespace SpaceDefence.Turret
 {
     public sealed class AimProjector
     {

@@ -1,4 +1,4 @@
-namespace MoonChain.Scenes
+namespace SpaceDefence.Scenes
 {
     public interface ISceneLoadingService
     {

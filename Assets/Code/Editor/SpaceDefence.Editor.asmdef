@@ -1,0 +1,10 @@
+{
+    "name": "SpaceDefence.Editor",
+    "rootNamespace": "SpaceDefence.Editor",
+    "references": [
+        "SpaceDefence"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

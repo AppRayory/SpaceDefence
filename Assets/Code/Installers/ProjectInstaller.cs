@@ -1,15 +1,15 @@
-using MoonChain.Audio;
-using MoonChain.Configs;
-using MoonChain.Content;
-using MoonChain.Events;
-using MoonChain.GameStates;
-using MoonChain.Scenes;
-using MoonChain.UI;
-using MoonChain.Vfx;
+using SpaceDefence.Audio;
+using SpaceDefence.Configs;
+using SpaceDefence.Content;
+using SpaceDefence.Events;
+using SpaceDefence.GameStates;
+using SpaceDefence.Scenes;
+using SpaceDefence.UI;
+using SpaceDefence.Vfx;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Installers
+namespace SpaceDefence.Installers
 {
     public sealed class ProjectInstaller : MonoInstaller
     {

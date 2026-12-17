@@ -1,8 +1,8 @@
 {
-    "name": "MoonChain.Tests",
-    "rootNamespace": "MoonChain.Tests",
+    "name": "SpaceDefence.Tests",
+    "rootNamespace": "SpaceDefence.Tests",
     "references": [
-        "MoonChain",
+        "SpaceDefence",
         "Zenject",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

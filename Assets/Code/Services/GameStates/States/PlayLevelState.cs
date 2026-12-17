@@ -1,11 +1,11 @@
-using MoonChain.Chain;
-using MoonChain.Configs;
-using MoonChain.PlayerInput;
-using MoonChain.Turret;
-using MoonChain.UI;
-using MoonChain.Updater;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.PlayerInput;
+using SpaceDefence.Turret;
+using SpaceDefence.UI;
+using SpaceDefence.Updater;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public sealed class PlayLevelState : IGameState
     {

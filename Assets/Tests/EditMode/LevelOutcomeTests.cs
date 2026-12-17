@@ -1,7 +1,7 @@
-using MoonChain.GameStates;
+using SpaceDefence.GameStates;
 using NUnit.Framework;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class LevelOutcomeTests
     {

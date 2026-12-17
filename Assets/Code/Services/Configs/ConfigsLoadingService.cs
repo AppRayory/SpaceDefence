@@ -1,7 +1,7 @@
-using MoonChain.Content;
-using MoonChain.Events;
+using SpaceDefence.Content;
+using SpaceDefence.Events;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     public sealed class ConfigsLoadingService : IConfigsLoadingService
     {

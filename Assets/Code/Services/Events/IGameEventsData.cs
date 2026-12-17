@@ -1,4 +1,4 @@
-namespace MoonChain.Events
+namespace SpaceDefence.Events
 {
     public interface IGameEventsData
     {

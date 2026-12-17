@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using MoonChain.GameStates;
+using SpaceDefence.GameStates;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class FakeGameStatesService : IGameStatesService
     {

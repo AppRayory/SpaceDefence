@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using MoonChain.Configs;
+using SpaceDefence.Configs;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Chain
+namespace SpaceDefence.Chain
 {
     public sealed class ModuleObjectPool
     {

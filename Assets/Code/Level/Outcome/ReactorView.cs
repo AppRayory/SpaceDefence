@@ -1,8 +1,8 @@
-using MoonChain.Events;
+using SpaceDefence.Events;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Outcome
+namespace SpaceDefence.Outcome
 {
     public sealed class ReactorView : MonoBehaviour
     {

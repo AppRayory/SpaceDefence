@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     [RequireComponent(typeof(RectTransform))]
     public sealed class SafeAreaFitter : MonoBehaviour

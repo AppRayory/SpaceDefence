@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace MoonChain.Scenes
+namespace SpaceDefence.Scenes
 {
     public sealed class SceneLoadingService : ISceneLoadingService
     {

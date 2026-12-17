@@ -1,8 +1,8 @@
 using System;
-using MoonChain.Projectiles;
+using SpaceDefence.Projectiles;
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     [Serializable]
     public sealed class ProjectileSetup

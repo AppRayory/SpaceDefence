@@ -1,4 +1,4 @@
-namespace MoonChain.Vfx
+namespace SpaceDefence.Vfx
 {
     public enum VfxId
     {

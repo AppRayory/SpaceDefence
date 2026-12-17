@@ -1,4 +1,4 @@
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     public interface IConfigsLoadingService
     {

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using MoonChain.Audio;
+using SpaceDefence.Audio;
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     [Serializable]
     public sealed class SoundEntry
@@ -23,7 +23,7 @@ namespace MoonChain.Configs
         public float MinInterval;
     }
 
-    [CreateAssetMenu(menuName = "MoonChain/Audio Config", fileName = CONFIG_NAME)]
+    [CreateAssetMenu(menuName = "SpaceDefence/Audio Config", fileName = CONFIG_NAME)]
     public sealed class AudioConfig : ScriptableObject
     {
         public const string CONFIG_NAME = "AudioConfig";

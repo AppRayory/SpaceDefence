@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Chain
+namespace SpaceDefence.Chain
 {
     public sealed class ChainLinkView : MonoBehaviour
     {

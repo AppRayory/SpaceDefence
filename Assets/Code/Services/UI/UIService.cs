@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     public sealed class UIService : MonoBehaviour, IUIService
     {

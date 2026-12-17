@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MoonChain.Events
+namespace SpaceDefence.Events
 {
     public sealed class EventsService : IEventsService
     {

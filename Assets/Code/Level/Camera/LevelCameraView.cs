@@ -1,7 +1,7 @@
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace MoonChain.LevelCamera
+namespace SpaceDefence.LevelCamera
 {
     [RequireComponent(typeof(Camera))]
     public sealed class LevelCameraView : MonoBehaviour

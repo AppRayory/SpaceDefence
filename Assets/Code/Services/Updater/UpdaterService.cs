@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MoonChain.Updater
+namespace SpaceDefence.Updater
 {
     public sealed class UpdaterService : MonoBehaviour, IUpdaterService
     {

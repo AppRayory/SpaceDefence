@@ -1,4 +1,4 @@
-Shader "MoonChain/Flat Color"
+Shader "SpaceDefence/Flat Color"
 {
     Properties
     {

@@ -1,8 +1,8 @@
-using MoonChain.Turret;
+using SpaceDefence.Turret;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class AimProjectorTests
     {

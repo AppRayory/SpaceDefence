@@ -1,18 +1,18 @@
-using MoonChain.Chain;
-using MoonChain.Configs;
-using MoonChain.Core;
-using MoonChain.Feedback;
-using MoonChain.GameStates;
-using MoonChain.Outcome;
-using MoonChain.PlayerInput;
-using MoonChain.Projectiles;
-using MoonChain.Route;
-using MoonChain.Turret;
-using MoonChain.Updater;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.Core;
+using SpaceDefence.Feedback;
+using SpaceDefence.GameStates;
+using SpaceDefence.Outcome;
+using SpaceDefence.PlayerInput;
+using SpaceDefence.Projectiles;
+using SpaceDefence.Route;
+using SpaceDefence.Turret;
+using SpaceDefence.Updater;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Installers
+namespace SpaceDefence.Installers
 {
     public sealed class LevelSceneInstaller : MonoInstaller
     {

@@ -1,4 +1,4 @@
-namespace MoonChain.Core
+namespace SpaceDefence.Core
 {
     public interface ICoreInfrastructure
     {

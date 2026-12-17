@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using MoonChain.Configs;
-using MoonChain.Events;
+using SpaceDefence.Configs;
+using SpaceDefence.Events;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Vfx
+namespace SpaceDefence.Vfx
 {
     public sealed class VfxService : IVfxService, IInitializable, IDisposable
     {

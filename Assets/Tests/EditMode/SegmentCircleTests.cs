@@ -1,8 +1,8 @@
-using MoonChain.Projectiles;
+using SpaceDefence.Projectiles;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class SegmentCircleTests
     {

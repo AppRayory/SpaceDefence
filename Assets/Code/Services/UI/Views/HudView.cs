@@ -1,11 +1,11 @@
 using System;
-using MoonChain.Configs;
-using MoonChain.Events;
+using SpaceDefence.Configs;
+using SpaceDefence.Events;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     public sealed class HudView : UIView
     {

@@ -1,4 +1,4 @@
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public enum GameStateTypes
     {

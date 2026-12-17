@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.Events
+namespace SpaceDefence.Events
 {
     public readonly struct OnAimPointerGameEvent : IGameEventsData
     {

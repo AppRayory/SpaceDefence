@@ -1,6 +1,6 @@
-using MoonChain.Chain;
+using SpaceDefence.Chain;
 
-namespace MoonChain.Projectiles
+namespace SpaceDefence.Projectiles
 {
     public readonly struct ModuleHit
     {

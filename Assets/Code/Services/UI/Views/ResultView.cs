@@ -1,11 +1,11 @@
 using DG.Tweening;
-using MoonChain.Events;
+using SpaceDefence.Events;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     public sealed class ResultView : UIView
     {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.Turret
+namespace SpaceDefence.Turret
 {
     public interface ITurretService
     {

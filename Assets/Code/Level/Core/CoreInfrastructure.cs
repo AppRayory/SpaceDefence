@@ -1,12 +1,12 @@
-using MoonChain.Chain;
-using MoonChain.Outcome;
-using MoonChain.PlayerInput;
-using MoonChain.Projectiles;
-using MoonChain.Turret;
-using MoonChain.Updater;
-using MoonChain.Vfx;
+using SpaceDefence.Chain;
+using SpaceDefence.Outcome;
+using SpaceDefence.PlayerInput;
+using SpaceDefence.Projectiles;
+using SpaceDefence.Turret;
+using SpaceDefence.Updater;
+using SpaceDefence.Vfx;
 
-namespace MoonChain.Core
+namespace SpaceDefence.Core
 {
     public sealed class CoreInfrastructure : ICoreInfrastructure
     {

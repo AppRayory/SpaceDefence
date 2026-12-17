@@ -1,8 +1,8 @@
 using System.Linq;
-using MoonChain.Chain;
+using SpaceDefence.Chain;
 using NUnit.Framework;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class ChainDamageTests
     {

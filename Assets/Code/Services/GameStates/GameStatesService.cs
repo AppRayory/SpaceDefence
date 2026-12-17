@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public sealed class GameStatesService : IGameStatesService
     {

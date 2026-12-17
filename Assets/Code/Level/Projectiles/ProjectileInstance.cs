@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.Projectiles
+namespace SpaceDefence.Projectiles
 {
     public sealed class ProjectileInstance : MonoBehaviour
     {

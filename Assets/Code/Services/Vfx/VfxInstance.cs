@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace MoonChain.Vfx
+namespace SpaceDefence.Vfx
 {
     public sealed class VfxInstance : MonoBehaviour
     {

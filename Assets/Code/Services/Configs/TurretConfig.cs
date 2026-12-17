@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
-    [CreateAssetMenu(menuName = "MoonChain/Turret Config", fileName = CONFIG_NAME)]
+    [CreateAssetMenu(menuName = "SpaceDefence/Turret Config", fileName = CONFIG_NAME)]
     public sealed class TurretConfig : ScriptableObject
     {
         public const string CONFIG_NAME = "TurretConfig";

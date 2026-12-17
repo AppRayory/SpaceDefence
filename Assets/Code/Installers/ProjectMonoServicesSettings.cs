@@ -1,9 +1,9 @@
 using System;
-using MoonChain.Audio;
-using MoonChain.UI;
+using SpaceDefence.Audio;
+using SpaceDefence.UI;
 using UnityEngine;
 
-namespace MoonChain.Installers
+namespace SpaceDefence.Installers
 {
     [Serializable]
     public sealed class ProjectMonoServicesSettings

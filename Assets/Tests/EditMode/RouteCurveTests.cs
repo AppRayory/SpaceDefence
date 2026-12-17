@@ -1,10 +1,10 @@
-using MoonChain.Configs;
-using MoonChain.Route;
+using SpaceDefence.Configs;
+using SpaceDefence.Route;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class RouteCurveTests
     {

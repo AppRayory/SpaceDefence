@@ -1,6 +1,6 @@
 using System;
 
-namespace MoonChain.Events
+namespace SpaceDefence.Events
 {
     public interface IEventsService
     {

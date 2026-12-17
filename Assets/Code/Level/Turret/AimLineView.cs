@@ -1,9 +1,9 @@
-using MoonChain.Configs;
-using MoonChain.Core;
+using SpaceDefence.Configs;
+using SpaceDefence.Core;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Turret
+namespace SpaceDefence.Turret
 {
     public sealed class AimLineView : MonoBehaviour
     {

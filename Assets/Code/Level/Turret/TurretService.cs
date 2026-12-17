@@ -1,13 +1,13 @@
-using MoonChain.Chain;
-using MoonChain.Configs;
-using MoonChain.Core;
-using MoonChain.Events;
-using MoonChain.PlayerInput;
-using MoonChain.Projectiles;
-using MoonChain.Updater;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.Core;
+using SpaceDefence.Events;
+using SpaceDefence.PlayerInput;
+using SpaceDefence.Projectiles;
+using SpaceDefence.Updater;
 using UnityEngine;
 
-namespace MoonChain.Turret
+namespace SpaceDefence.Turret
 {
     public sealed class TurretService : ITurretService, IUpdatable
     {

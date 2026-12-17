@@ -1,10 +1,10 @@
-using MoonChain.Chain;
-using MoonChain.Events;
-using MoonChain.Outcome;
-using MoonChain.Projectiles;
-using MoonChain.UI;
+using SpaceDefence.Chain;
+using SpaceDefence.Events;
+using SpaceDefence.Outcome;
+using SpaceDefence.Projectiles;
+using SpaceDefence.UI;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public sealed class LevelResultState : IGameState
     {

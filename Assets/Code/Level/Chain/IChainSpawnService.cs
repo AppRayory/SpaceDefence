@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MoonChain.Chain
+namespace SpaceDefence.Chain
 {
     public interface IChainSpawnService
     {

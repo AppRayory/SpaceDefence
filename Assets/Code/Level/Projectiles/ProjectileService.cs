@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using MoonChain.Chain;
-using MoonChain.Configs;
-using MoonChain.Updater;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.Updater;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Projectiles
+namespace SpaceDefence.Projectiles
 {
     public sealed class ProjectileService : IProjectileService, IUpdatable
     {

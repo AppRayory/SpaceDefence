@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MoonChain.Chain
+namespace SpaceDefence.Chain
 {
     public sealed class WeakModuleMarker : MonoBehaviour
     {

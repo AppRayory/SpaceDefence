@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public interface IGameStatesService
     {

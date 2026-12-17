@@ -1,6 +1,6 @@
 {
-    "name": "MoonChain",
-    "rootNamespace": "MoonChain",
+    "name": "SpaceDefence",
+    "rootNamespace": "SpaceDefence",
     "references": [
         "Zenject",
         "Unity.InputSystem",

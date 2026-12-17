@@ -1,7 +1,7 @@
-using MoonChain.Configs;
+using SpaceDefence.Configs;
 using UnityEngine;
 
-namespace MoonChain.Projectiles
+namespace SpaceDefence.Projectiles
 {
     public readonly struct ProjectileLaunchData
     {

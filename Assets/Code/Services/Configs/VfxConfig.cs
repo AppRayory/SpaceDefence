@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using MoonChain.Vfx;
+using SpaceDefence.Vfx;
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     [Serializable]
     public sealed class VfxEntry
@@ -15,7 +15,7 @@ namespace MoonChain.Configs
         public int PrewarmCount = 2;
     }
 
-    [CreateAssetMenu(menuName = "MoonChain/Vfx Config", fileName = CONFIG_NAME)]
+    [CreateAssetMenu(menuName = "SpaceDefence/Vfx Config", fileName = CONFIG_NAME)]
     public sealed class VfxConfig : ScriptableObject
     {
         public const string CONFIG_NAME = "VfxConfig";

@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
-namespace MoonChain.Editor
+namespace SpaceDefence.Editor
 {
     [InitializeOnLoad]
     public static class PlayFromBootstrap

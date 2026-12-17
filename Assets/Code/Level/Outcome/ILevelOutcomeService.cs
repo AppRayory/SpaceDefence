@@ -1,4 +1,4 @@
-namespace MoonChain.Outcome
+namespace SpaceDefence.Outcome
 {
     public interface ILevelOutcomeService
     {

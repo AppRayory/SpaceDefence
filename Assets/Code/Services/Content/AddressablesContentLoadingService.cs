@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace MoonChain.Content
+namespace SpaceDefence.Content
 {
     public sealed class AddressablesContentLoadingService : IContentLoadingService
     {

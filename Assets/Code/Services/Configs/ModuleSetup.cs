@@ -1,8 +1,8 @@
 using System;
-using MoonChain.Chain;
+using SpaceDefence.Chain;
 using UnityEngine;
 
-namespace MoonChain.Configs
+namespace SpaceDefence.Configs
 {
     [Serializable]
     public sealed class ModuleSetup

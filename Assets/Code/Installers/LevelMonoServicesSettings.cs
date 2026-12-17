@@ -1,10 +1,10 @@
 using System;
-using MoonChain.LevelCamera;
-using MoonChain.Turret;
-using MoonChain.Updater;
+using SpaceDefence.LevelCamera;
+using SpaceDefence.Turret;
+using SpaceDefence.Updater;
 using UnityEngine;
 
-namespace MoonChain.Installers
+namespace SpaceDefence.Installers
 {
     [Serializable]
     public sealed class LevelMonoServicesSettings

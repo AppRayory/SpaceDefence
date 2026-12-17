@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MoonChain.PlayerInput
+namespace SpaceDefence.PlayerInput
 {
     public interface ILevelInputService
     {

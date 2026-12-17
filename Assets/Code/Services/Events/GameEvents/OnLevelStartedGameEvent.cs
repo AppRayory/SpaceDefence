@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using MoonChain.Configs;
+using SpaceDefence.Configs;
 
-namespace MoonChain.Events
+namespace SpaceDefence.Events
 {
     public readonly struct OnLevelStartedGameEvent : IGameEventsData
     {

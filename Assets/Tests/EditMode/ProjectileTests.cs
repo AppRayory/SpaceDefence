@@ -1,10 +1,10 @@
-using MoonChain.Chain;
-using MoonChain.Configs;
-using MoonChain.Projectiles;
+using SpaceDefence.Chain;
+using SpaceDefence.Configs;
+using SpaceDefence.Projectiles;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace MoonChain.Tests
+namespace SpaceDefence.Tests
 {
     public sealed class ProjectileTests
     {

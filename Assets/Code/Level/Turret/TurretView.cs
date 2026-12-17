@@ -1,8 +1,8 @@
-using MoonChain.Events;
+using SpaceDefence.Events;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.Turret
+namespace SpaceDefence.Turret
 {
     public sealed class TurretView : MonoBehaviour
     {

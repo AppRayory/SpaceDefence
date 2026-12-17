@@ -1,6 +1,6 @@
-using MoonChain.Core;
+using SpaceDefence.Core;
 
-namespace MoonChain.GameStates
+namespace SpaceDefence.GameStates
 {
     public sealed class InitializeState : IGameState
     {

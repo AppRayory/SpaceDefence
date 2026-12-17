@@ -1,8 +1,8 @@
-using MoonChain.Events;
+using SpaceDefence.Events;
 using UnityEngine;
 using Zenject;
 
-namespace MoonChain.UI
+namespace SpaceDefence.UI
 {
     public sealed class LoadingView : UIView
     {
