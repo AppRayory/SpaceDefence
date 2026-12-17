@@ -30,6 +30,10 @@ namespace SpaceDefence.Chain
         [SerializeField] private Transform _scalePivot;
         [SerializeField] private Transform _bodyPivot;
         [SerializeField] private Transform _headPivot;
+
+        [Tooltip("Holds the health segments. Tilts with the body and turns with the head.")]
+        [SerializeField] private Transform _healthPivot;
+
         [SerializeField] private Renderer[] _flashRenderers = Array.Empty<Renderer>();
         [SerializeField] private GameObject[] _outlines = Array.Empty<GameObject>();
 
@@ -89,7 +93,10 @@ namespace SpaceDefence.Chain
             float turretYaw = GetYaw(_anchors.TurretPosition - pose.Position);
             float cameraYaw = GetYaw(new Vector3(0f, 0f, _anchors.CameraPosition.z));
             _headYaw = Mathf.LerpAngle(turretYaw, cameraYaw, LookAtCameraWeight);
-            _headPivot.localRotation = Quaternion.Euler(0f, _headYaw, 0f);
+            Quaternion headRotation = Quaternion.Euler(0f, _headYaw, 0f);
+            Quaternion bodyTilt = Quaternion.FromToRotation(Vector3.up, _bodyPivot.localRotation * Vector3.up);
+            _headPivot.localRotation = headRotation;
+            _healthPivot.localRotation = bodyTilt * headRotation;
 
             if (_weakMarker != null)
                 _weakMarker.SetDistance(Vector3.Distance(_anchors.TurretPosition, pose.Position));
