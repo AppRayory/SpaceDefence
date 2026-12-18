@@ -24,10 +24,10 @@ MonoBehaviour:
     MaxHitPoints: 22
     HitRadius: 0.72
     NeighbourBlastDamage: 0
-    PrewarmCount: 5
+    PrewarmCount: 20
   - Type: 2
     Prefab: {fileID: 9091538619189364194, guid: c8a808bff42c1c845b9e84518d9bd780, type: 3}
     MaxHitPoints: 16
     HitRadius: 0.72
     NeighbourBlastDamage: 11
-    PrewarmCount: 1
+    PrewarmCount: 6

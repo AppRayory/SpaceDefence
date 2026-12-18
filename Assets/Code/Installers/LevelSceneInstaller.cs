@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using SpaceDefence.Chain;
 using SpaceDefence.Configs;
 using SpaceDefence.Core;
+using SpaceDefence.Environment;
 using SpaceDefence.Feedback;
 using SpaceDefence.GameStates;
 using SpaceDefence.Outcome;
@@ -9,6 +11,8 @@ using SpaceDefence.Projectiles;
 using SpaceDefence.Route;
 using SpaceDefence.Turret;
 using SpaceDefence.Updater;
+using SpaceDefence.Upgrades;
+using SpaceDefence.Waves;
 using UnityEngine;
 using Zenject;
 
@@ -22,6 +26,7 @@ namespace SpaceDefence.Installers
             GameStateTypes.ChainSpawnState,
             GameStateTypes.PlayLevelState,
             GameStateTypes.LevelResultState,
+            GameStateTypes.UpgradeState,
         };
 
         [SerializeField] private LevelMonoServicesSettings _monoServices;
@@ -62,6 +67,7 @@ namespace SpaceDefence.Installers
             Container.BindInstance(configs.Modules);
             Container.BindInstance(configs.Turret);
             Container.BindInstance(configs.Projectiles);
+            Container.BindInstance(configs.Upgrades);
         }
 
         private void InstallSceneReferences()
@@ -70,6 +76,7 @@ namespace SpaceDefence.Installers
             Container.BindInstance(_monoServices.CameraView.Camera);
             Container.BindInstance(_monoServices.ModulesRoot).WithId(ChainSpawnService.RootId);
             Container.BindInstance(_monoServices.ProjectilesRoot).WithId(ProjectileService.RootId);
+            Container.Bind<IReadOnlyList<ObstacleView>>().FromInstance(_monoServices.Obstacles);
             Container.BindInstance(new LevelAnchors(
                 _monoServices.TurretView.transform.position,
                 _monoServices.CameraView.transform.position,
@@ -80,10 +87,13 @@ namespace SpaceDefence.Installers
         {
             Container.BindInterfacesTo<UpdaterService>().FromInstance(_monoServices.UpdaterService).AsSingle();
             Container.BindInterfacesTo<RouteService>().AsSingle();
+            Container.BindInterfacesTo<WaveService>().AsSingle();
+            Container.BindInterfacesTo<UpgradeService>().AsSingle();
             Container.Bind<AimProjector>().AsSingle();
             Container.BindInterfacesAndSelfTo<LevelInputService>().AsSingle();
             Container.BindInterfacesAndSelfTo<ChainSpawnService>().AsSingle();
             Container.BindInterfacesTo<ModuleHitResolver>().AsSingle();
+            Container.BindInterfacesTo<ObstacleHitResolver>().AsSingle();
             Container.BindInterfacesAndSelfTo<ProjectileService>().AsSingle();
             Container.BindInterfacesAndSelfTo<TurretService>().AsSingle();
             Container.BindInterfacesAndSelfTo<LevelOutcomeService>().AsSingle();
@@ -97,6 +107,7 @@ namespace SpaceDefence.Installers
             Container.Bind<IGameState>().To<ChainSpawnState>().AsCached();
             Container.Bind<IGameState>().To<PlayLevelState>().AsCached();
             Container.Bind<IGameState>().To<LevelResultState>().AsCached();
+            Container.Bind<IGameState>().To<UpgradeState>().AsCached();
         }
     }
 }

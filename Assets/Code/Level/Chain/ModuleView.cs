@@ -102,6 +102,12 @@ namespace SpaceDefence.Chain
                 _weakMarker.SetDistance(Vector3.Distance(_anchors.TurretPosition, pose.Position));
         }
 
+        public void SetInTunnel(bool isInTunnel)
+        {
+            if (_weakMarker != null && _weakMarker.gameObject.activeSelf == isInTunnel)
+                _weakMarker.gameObject.SetActive(!isInTunnel);
+        }
+
         public void SetTargeted(bool isTargeted)
         {
             foreach (GameObject outline in _outlines)

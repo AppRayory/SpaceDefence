@@ -7,5 +7,6 @@ namespace SpaceDefence.GameStates
         ChainSpawnState = 2,
         PlayLevelState = 3,
         LevelResultState = 4,
+        UpgradeState = 5,
     }
 }

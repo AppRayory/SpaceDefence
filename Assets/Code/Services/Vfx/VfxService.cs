@@ -43,12 +43,12 @@ namespace SpaceDefence.Vfx
             _events.RemoveListener<OnGameConfigsLoadedGameEvent>(OnConfigsLoaded);
         }
 
-        public void Play(VfxId id, Vector3 position, string text = null)
+        public void Play(VfxId id, Vector3 position)
         {
             Stack<VfxInstance> pool = _pools[id];
             VfxInstance instance = pool.Count > 0 ? pool.Pop() : Create(_entries[id]);
             _active.Add(instance);
-            instance.Play(id, position, text, _release);
+            instance.Play(id, position, _release);
         }
 
         public void StopAll()

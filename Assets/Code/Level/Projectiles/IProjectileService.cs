@@ -7,7 +7,7 @@ namespace SpaceDefence.Projectiles
     {
         int ActiveCount { get; }
 
-        void Spawn(ProjectileType type, Vector3 muzzlePosition, Vector3 direction);
+        void Spawn(ProjectileType type, Vector3 muzzlePosition, Vector3 direction, bool isPowerShot);
 
         void DespawnAll();
     }

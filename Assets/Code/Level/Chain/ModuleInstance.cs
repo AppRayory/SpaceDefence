@@ -14,18 +14,20 @@ namespace SpaceDefence.Chain
         public int Index { get; private set; }
         public ModuleSetup Setup { get; private set; }
         public int HitPoints { get; private set; }
+        public int MaxHitPoints { get; private set; }
         public bool IsAlive { get; private set; }
         public int SpawnVersion { get; private set; }
         public Vector3 Position { get; private set; }
         public Vector3 PreviousPosition { get; private set; }
         public ModuleView View => _view;
 
-        public void Activate(int index, ModuleSetup setup, RoutePose pose, float turn, Action<ModuleInstance> returnToPool)
+        public void Activate(int index, ModuleSetup setup, int maxHitPoints, RoutePose pose, float turn, Action<ModuleInstance> returnToPool)
         {
             SpawnVersion++;
             Index = index;
             Setup = setup;
-            HitPoints = setup.MaxHitPoints;
+            MaxHitPoints = maxHitPoints;
+            HitPoints = maxHitPoints;
             IsAlive = true;
             _returnToPool = returnToPool;
 
@@ -45,7 +47,7 @@ namespace SpaceDefence.Chain
         public bool TakeDamage(int amount, Vector3 direction)
         {
             HitPoints = Mathf.Max(0, HitPoints - amount);
-            _view.PlayHit(direction, HitPoints, Setup.MaxHitPoints);
+            _view.PlayHit(direction, HitPoints, MaxHitPoints);
             if (HitPoints > 0)
                 return false;
 

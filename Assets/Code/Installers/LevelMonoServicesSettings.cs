@@ -1,4 +1,5 @@
 using System;
+using SpaceDefence.Environment;
 using SpaceDefence.LevelCamera;
 using SpaceDefence.Turret;
 using SpaceDefence.Updater;
@@ -14,5 +15,6 @@ namespace SpaceDefence.Installers
         public TurretView TurretView;
         public Transform ModulesRoot;
         public Transform ProjectilesRoot;
+        public ObstacleView[] Obstacles;
     }
 }

@@ -30,6 +30,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c185a5ebfa497014ca34f7cddf045668
+    m_Address: UpgradesConfig
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d115a857e5f574d449953f60d88c2fdb
     m_Address: ModulesConfig
     m_ReadOnly: 0

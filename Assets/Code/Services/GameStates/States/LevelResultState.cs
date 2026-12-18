@@ -3,6 +3,8 @@ using SpaceDefence.Events;
 using SpaceDefence.Outcome;
 using SpaceDefence.Projectiles;
 using SpaceDefence.UI;
+using SpaceDefence.Upgrades;
+using SpaceDefence.Waves;
 
 namespace SpaceDefence.GameStates
 {
@@ -12,6 +14,8 @@ namespace SpaceDefence.GameStates
         private readonly IProjectileService _projectiles;
         private readonly IChainSpawnService _chain;
         private readonly IUIService _uiService;
+        private readonly IWaveService _waves;
+        private readonly IUpgradeService _upgrades;
         private readonly IEventsService _events;
         private readonly IGameStatesService _gameStates;
 
@@ -22,6 +26,8 @@ namespace SpaceDefence.GameStates
             IProjectileService projectiles,
             IChainSpawnService chain,
             IUIService uiService,
+            IWaveService waves,
+            IUpgradeService upgrades,
             IEventsService events,
             IGameStatesService gameStates)
         {
@@ -29,6 +35,8 @@ namespace SpaceDefence.GameStates
             _projectiles = projectiles;
             _chain = chain;
             _uiService = uiService;
+            _waves = waves;
+            _upgrades = upgrades;
             _events = events;
             _gameStates = gameStates;
         }
@@ -60,6 +68,8 @@ namespace SpaceDefence.GameStates
 
         private void OnRestartRequested(OnRestartRequestedGameEvent message)
         {
+            _waves.ResetRun();
+            _upgrades.ResetRun();
             _gameStates.SwitchState(GameStateTypes.ChainSpawnState);
         }
     }

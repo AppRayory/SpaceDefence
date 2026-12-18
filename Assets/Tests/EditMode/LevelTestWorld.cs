@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using SpaceDefence.Chain;
 using SpaceDefence.Configs;
 using SpaceDefence.Core;
+using SpaceDefence.Environment;
 using SpaceDefence.Events;
 using SpaceDefence.GameStates;
 using SpaceDefence.Outcome;
@@ -11,6 +12,8 @@ using SpaceDefence.Projectiles;
 using SpaceDefence.Route;
 using SpaceDefence.Turret;
 using SpaceDefence.Updater;
+using SpaceDefence.Upgrades;
+using SpaceDefence.Waves;
 using UnityEditor;
 using UnityEngine;
 using Zenject;
@@ -20,6 +23,8 @@ namespace SpaceDefence.Tests
 {
     public sealed class LevelTestWorld : IDisposable
     {
+        private const float EntryTime = 60f;
+
         private readonly GameObject _modulesRoot = new GameObject("ModulesRoot");
         private readonly GameObject _projectilesRoot = new GameObject("ProjectilesRoot");
         private readonly GameObject _systemsRoot = new GameObject("SystemsRoot");
@@ -29,13 +34,19 @@ namespace SpaceDefence.Tests
         public readonly FakeGameStatesService GameStates = new FakeGameStatesService();
         public readonly FakeAudioService Audio = new FakeAudioService();
         public readonly RouteService Route;
+        public readonly UpgradesConfig UpgradesConfig = LoadConfig<UpgradesConfig>(UpgradesConfig.CONFIG_NAME);
+        public readonly TurretConfig TurretConfig = LoadConfig<TurretConfig>(TurretConfig.CONFIG_NAME);
+        public readonly WaveService Waves;
+        public readonly UpgradeService Upgrades;
         public readonly ChainSpawnService Chain;
         public readonly ModuleHitResolver HitResolver;
+        public readonly ObstacleHitResolver ObstacleResolver;
         public readonly ProjectileService Projectiles;
         public readonly LevelOutcomeService Outcome;
         public readonly UpdaterService Updater;
         public readonly CoreInfrastructure Core;
         public readonly List<int> DestroyedIndices = new List<int>();
+        public readonly List<ObstacleView> Obstacles = new List<ObstacleView>();
 
         public Transform ModulesRoot => _modulesRoot.transform;
         public Transform ProjectilesRoot => _projectilesRoot.transform;
@@ -49,21 +60,46 @@ namespace SpaceDefence.Tests
             Route = new RouteService(LevelConfig);
             ModulesConfig modulesConfig = LoadConfig<ModulesConfig>(ModulesConfig.CONFIG_NAME);
             ProjectilesConfig projectilesConfig = LoadConfig<ProjectilesConfig>(ProjectilesConfig.CONFIG_NAME);
-            Chain = new ChainSpawnService(LevelConfig, modulesConfig, Route, Events, container, _modulesRoot.transform);
+            Waves = new WaveService(LevelConfig);
+            Upgrades = new UpgradeService(UpgradesConfig);
+            Chain = new ChainSpawnService(LevelConfig, modulesConfig, Route, Waves, Upgrades, Events, container, _modulesRoot.transform);
             HitResolver = new ModuleHitResolver(Chain);
-            Projectiles = new ProjectileService(projectilesConfig, HitResolver, Chain, container, _projectilesRoot.transform);
-            Outcome = new LevelOutcomeService(Chain, Route, LevelConfig, Events, GameStates);
+            ObstacleResolver = new ObstacleHitResolver(Obstacles);
+            Projectiles = new ProjectileService(projectilesConfig, UpgradesConfig, HitResolver, ObstacleResolver, Chain, Upgrades, Events, container, _projectilesRoot.transform);
+            Outcome = new LevelOutcomeService(Chain, Route, LevelConfig, Events, GameStates, Waves, Upgrades);
 
             Events.AddListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
             Updater = _systemsRoot.AddComponent<UpdaterService>();
-            TurretConfig turretConfig = LoadConfig<TurretConfig>(TurretConfig.CONFIG_NAME);
-            LevelInputService input = new LevelInputService(Events);
-            AimProjector aimProjector = new AimProjector(_systemsRoot.AddComponent<Camera>(), turretConfig);
-            TurretService turret = new TurretService(turretConfig, anchors, aimProjector, input, Projectiles, HitResolver, Events);
+            LevelInputService input = new LevelInputService();
+            AimProjector aimProjector = new AimProjector(_systemsRoot.AddComponent<Camera>(), TurretConfig);
+            TurretService turret = new TurretService(TurretConfig, UpgradesConfig, anchors, aimProjector, input, Projectiles, HitResolver, ObstacleResolver, Upgrades, Events);
             Core = new CoreInfrastructure(Updater, input, Chain, turret, Projectiles, Outcome, new FakeVfxService(), Audio);
 
             Core.Initialize();
             Chain.SpawnChain();
+            FinishEntry();
+        }
+
+        public void FinishEntry()
+        {
+            Chain.OnUpdate(EntryTime);
+        }
+
+        public void StartWave(int waveIndex)
+        {
+            Waves.ResetRun();
+            for (int wave = 0; wave < waveIndex; wave++)
+                Waves.AdvanceWave();
+
+            Chain.DespawnAll();
+            Chain.SpawnChain();
+            FinishEntry();
+        }
+
+        public void DestroyAll()
+        {
+            foreach (ModuleInstance module in Chain.Modules)
+                Damage(module.Index, module.MaxHitPoints);
         }
 
         public void Damage(int index, int amount)

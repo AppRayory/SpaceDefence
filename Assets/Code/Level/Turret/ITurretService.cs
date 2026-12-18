@@ -6,7 +6,7 @@ namespace SpaceDefence.Turret
     {
         bool IsActive { get; }
         bool IsFiring { get; }
-        bool HasTarget { get; }
+        bool HasAimContact { get; }
         Vector3 AimDirection { get; }
         float AimLength { get; }
 

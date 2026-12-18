@@ -8,5 +8,6 @@ namespace SpaceDefence.Configs
         public ProjectilesConfig Projectiles { get; set; }
         public VfxConfig Vfx { get; set; }
         public AudioConfig Audio { get; set; }
+        public UpgradesConfig Upgrades { get; set; }
     }
 }

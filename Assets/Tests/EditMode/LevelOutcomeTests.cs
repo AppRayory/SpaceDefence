@@ -38,7 +38,7 @@ namespace SpaceDefence.Tests
         }
 
         [Test]
-        public void AllModulesDestroyed_IsVictoryOnce()
+        public void FirstWaveDestroyed_OpensUpgradeChoiceOnce()
         {
             DestroyAllExceptLast();
             _world.Damage(6, 22);
@@ -47,8 +47,39 @@ namespace SpaceDefence.Tests
             _world.Updater.Advance(0.05f);
             _world.Updater.Advance(0.05f);
 
-            Assert.IsTrue(_world.Outcome.IsVictory);
+            Assert.IsFalse(_world.Outcome.IsVictory);
+            Assert.AreEqual(GameStateTypes.UpgradeState, _world.GameStates.CurrentState);
             Assert.AreEqual(1, _world.GameStates.SwitchCount);
+        }
+
+        [Test]
+        public void LastWaveDestroyed_IsVictoryOnce()
+        {
+            _world.StartWave(_world.LevelConfig.Waves.Count - 1);
+            _world.DestroyAll();
+            _world.Updater.SetRunning(true);
+
+            _world.Updater.Advance(0.05f);
+            _world.Updater.Advance(0.05f);
+
+            Assert.IsTrue(_world.Outcome.IsVictory);
+            Assert.AreEqual(GameStateTypes.LevelResultState, _world.GameStates.CurrentState);
+            Assert.AreEqual(1, _world.GameStates.SwitchCount);
+        }
+
+        [Test]
+        public void ReactorShield_DestroysLeadInsteadOfDefeat()
+        {
+            _world.Upgrades.Apply(UpgradeId.ReactorShield);
+            _world.Upgrades.RefillShield();
+            int aliveCount = _world.Chain.AliveModules.Count;
+
+            _world.MoveLeadTo(_world.Route.ReactorDistance + 0.01f);
+            _world.Outcome.OnUpdate(0.016f);
+
+            Assert.IsFalse(_world.Outcome.IsFinished);
+            Assert.AreEqual(aliveCount - 1, _world.Chain.AliveModules.Count);
+            Assert.AreEqual(0, _world.Upgrades.ShieldCharges);
         }
 
         [TestCase(true, TestName = "Last module")]
@@ -61,7 +92,7 @@ namespace SpaceDefence.Tests
             ModuleInstance lead = _world.Chain.AliveModules[0];
             _world.MoveLeadTo(_world.Route.ReactorDistance - 0.01f);
             _world.Damage(lead.Index, 21);
-            _world.Projectiles.Spawn(ProjectileType.Plasma, lead.Position + Vector3.back, Vector3.forward);
+            _world.Projectiles.Spawn(ProjectileType.Plasma, lead.Position + Vector3.back, Vector3.forward, false);
             _world.Updater.SetRunning(true);
 
             _world.Updater.Advance(0.05f);

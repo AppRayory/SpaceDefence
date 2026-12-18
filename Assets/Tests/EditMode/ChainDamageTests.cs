@@ -102,7 +102,22 @@ namespace SpaceDefence.Tests
 
             Assert.AreEqual(instanceCount, _world.ModulesRoot.childCount);
             CollectionAssert.AreEqual(new[] { 22, 22, 22, 16, 22, 22, 22 }, _world.Chain.Modules.Select(module => module.HitPoints));
+            Assert.AreEqual(_world.LevelConfig.SpawnHeadDistance, _world.Chain.LeadDistance, 0.0001f);
+        }
+
+        [Test]
+        public void Entry_RollsOutOfTunnelAndWaitsAtStart()
+        {
+            _world.Chain.DespawnAll();
+            _world.Chain.SpawnChain();
+
+            Assert.IsTrue(_world.Chain.Modules.All(module => _world.Chain.IsInTunnel(module)));
+
+            for (int frame = 0; frame < 600; frame++)
+                _world.Chain.OnUpdate(0.016f);
+
             Assert.AreEqual(_world.LevelConfig.StartHeadDistance, _world.Chain.LeadDistance, 0.0001f);
+            Assert.IsFalse(_world.Chain.Modules.Any(module => _world.Chain.IsInTunnel(module)));
         }
 
         [TestCase(0, 5)]

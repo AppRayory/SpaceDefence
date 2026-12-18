@@ -1,14 +1,18 @@
 using SpaceDefence.Chain;
 using SpaceDefence.Configs;
+using SpaceDefence.Environment;
+using SpaceDefence.Events;
 using SpaceDefence.Projectiles;
 using NUnit.Framework;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace SpaceDefence.Tests
 {
     public sealed class ProjectileTests
     {
         private LevelTestWorld _world;
+        private int _propHits;
 
         [SetUp]
         public void SetUp()
@@ -37,25 +41,55 @@ namespace SpaceDefence.Tests
         }
 
         [Test]
+        public void HitResolver_IgnoresModulesInTunnel()
+        {
+            _world.Chain.DespawnAll();
+            _world.Chain.SpawnChain();
+            Vector3 head = _world.Chain.Modules[0].Position;
+
+            Assert.IsFalse(_world.HitResolver.TryFindFirst(head + Vector3.back * 3f, head + Vector3.forward * 3f, out ModuleHit _));
+        }
+
+        [Test]
+        public void Projectile_StopsAtPropWithoutDamage()
+        {
+            ModuleInstance head = _world.Chain.Modules[0];
+            GameObject propObject = new GameObject("Prop");
+            propObject.transform.position = head.Position + Vector3.back * 1.5f;
+            _world.Obstacles.Add(propObject.AddComponent<PropView>());
+            _world.Events.AddListener<OnObstacleHitGameEvent>(OnPropHit);
+            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position + Vector3.back * 4f, Vector3.forward, false);
+
+            for (int frame = 0; frame < 30; frame++)
+                _world.Projectiles.OnUpdate(0.05f);
+
+            _world.Events.RemoveListener<OnObstacleHitGameEvent>(OnPropHit);
+            Object.DestroyImmediate(propObject);
+            Assert.AreEqual(1, _propHits);
+            Assert.AreEqual(head.MaxHitPoints, head.HitPoints);
+            Assert.AreEqual(0, _world.Projectiles.ActiveCount);
+        }
+
+        [Test]
         public void Projectile_DamagesOneModuleAndReturnsToPool()
         {
             ModuleInstance head = _world.Chain.Modules[0];
             int instanceCount = _world.ProjectilesRoot.childCount;
-            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position + Vector3.back * 3f, Vector3.forward);
+            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position + Vector3.back * 3f, Vector3.forward, false);
 
             for (int frame = 0; frame < 30; frame++)
                 _world.Projectiles.OnUpdate(0.05f);
 
             Assert.AreEqual(21, head.HitPoints);
             for (int index = 1; index < _world.Chain.Modules.Count; index++)
-                Assert.AreEqual(_world.Chain.Modules[index].Setup.MaxHitPoints, _world.Chain.Modules[index].HitPoints);
+                Assert.AreEqual(_world.Chain.Modules[index].MaxHitPoints, _world.Chain.Modules[index].HitPoints);
 
             Assert.AreEqual(0, _world.Projectiles.ActiveCount);
             foreach (Transform projectile in _world.ProjectilesRoot)
                 Assert.IsFalse(projectile.gameObject.activeSelf);
 
             for (int shot = 0; shot < instanceCount; shot++)
-                _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position, Vector3.forward);
+                _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position, Vector3.forward, false);
 
             Assert.AreEqual(instanceCount, _world.ProjectilesRoot.childCount);
         }
@@ -67,7 +101,7 @@ namespace SpaceDefence.Tests
             ModuleInstance next = _world.Chain.Modules[1];
             Vector3 direction = (next.Position - head.Position).normalized;
             _world.Damage(0, 22);
-            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position - direction * 2f, direction);
+            _world.Projectiles.Spawn(ProjectileType.Plasma, head.Position - direction * 2f, direction, false);
 
             for (int frame = 0; frame < 10; frame++)
                 _world.Projectiles.OnUpdate(0.016f);
@@ -87,7 +121,8 @@ namespace SpaceDefence.Tests
             _world.Projectiles.Spawn(
                 ProjectileType.Plasma,
                 new Vector3(1.83138f, 0f, 4.31521f),
-                Quaternion.Euler(0f, 4.793f, 0f) * Vector3.forward);
+                Quaternion.Euler(0f, 4.793f, 0f) * Vector3.forward,
+                false);
 
             for (int step = 0; step < stepCount; step++)
             {
@@ -96,6 +131,11 @@ namespace SpaceDefence.Tests
             }
 
             Assert.AreEqual(22, head.HitPoints);
+        }
+
+        private void OnPropHit(OnObstacleHitGameEvent message)
+        {
+            _propHits++;
         }
     }
 }

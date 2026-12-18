@@ -22,7 +22,7 @@ namespace SpaceDefence.Configs
         {
             _onCompleted = onCompleted;
             _hasFailed = false;
-            _pendingCount = 6;
+            _pendingCount = 7;
 
             Load<LevelConfig>(LevelConfig.CONFIG_NAME, config => _container.Level = config);
             Load<ModulesConfig>(ModulesConfig.CONFIG_NAME, config => _container.Modules = config);
@@ -30,6 +30,7 @@ namespace SpaceDefence.Configs
             Load<ProjectilesConfig>(ProjectilesConfig.CONFIG_NAME, config => _container.Projectiles = config);
             Load<VfxConfig>(VfxConfig.CONFIG_NAME, config => _container.Vfx = config);
             Load<AudioConfig>(AudioConfig.CONFIG_NAME, config => _container.Audio = config);
+            Load<UpgradesConfig>(UpgradesConfig.CONFIG_NAME, config => _container.Upgrades = config);
         }
 
         private void Load<T>(string key, Action<T> assign) where T : ScriptableObject

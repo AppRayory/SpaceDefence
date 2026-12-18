@@ -4,6 +4,8 @@ using SpaceDefence.Events;
 using SpaceDefence.GameStates;
 using SpaceDefence.Route;
 using SpaceDefence.Updater;
+using SpaceDefence.Upgrades;
+using SpaceDefence.Waves;
 using UnityEngine;
 
 namespace SpaceDefence.Outcome
@@ -17,6 +19,8 @@ namespace SpaceDefence.Outcome
         private readonly LevelConfig _levelConfig;
         private readonly IEventsService _events;
         private readonly IGameStatesService _gameStates;
+        private readonly IWaveService _waves;
+        private readonly IUpgradeService _upgrades;
         private float _alarmCooldown;
 
         public bool IsFinished { get; private set; }
@@ -27,13 +31,17 @@ namespace SpaceDefence.Outcome
             IRouteService route,
             LevelConfig levelConfig,
             IEventsService events,
-            IGameStatesService gameStates)
+            IGameStatesService gameStates,
+            IWaveService waves,
+            IUpgradeService upgrades)
         {
             _chain = chain;
             _route = route;
             _levelConfig = levelConfig;
             _events = events;
             _gameStates = gameStates;
+            _waves = waves;
+            _upgrades = upgrades;
         }
 
         public void ResetOutcome()
@@ -50,7 +58,11 @@ namespace SpaceDefence.Outcome
 
             if (_chain.AliveModules.Count == 0)
             {
-                Finish(true);
+                if (_waves.IsLastWave)
+                    Finish(true);
+                else
+                    ClearWave();
+
                 return;
             }
 
@@ -61,7 +73,11 @@ namespace SpaceDefence.Outcome
 
             if (remainingDistance <= 0f)
             {
-                Finish(false);
+                if (_upgrades.TryUseShield())
+                    _chain.ExplodeLead();
+                else
+                    Finish(false);
+
                 return;
             }
 
@@ -76,6 +92,13 @@ namespace SpaceDefence.Outcome
 
             _alarmCooldown = AlarmInterval;
             _events.SendMessage(new OnReactorAlarmGameEvent());
+        }
+
+        private void ClearWave()
+        {
+            IsFinished = true;
+            _events.SendMessage(new OnLevelProgressGameEvent(0f, 0f));
+            _gameStates.SwitchState(GameStateTypes.UpgradeState);
         }
 
         private void Finish(bool isVictory)

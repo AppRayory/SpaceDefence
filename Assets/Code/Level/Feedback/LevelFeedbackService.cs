@@ -12,7 +12,6 @@ namespace SpaceDefence.Feedback
     public sealed class LevelFeedbackService : IInitializable, IDisposable
     {
         private const float EffectHeight = 0.8f;
-        private const float DamageTextHeight = 2.1f;
 
         private readonly IEventsService _events;
         private readonly IVfxService _vfx;
@@ -33,6 +32,7 @@ namespace SpaceDefence.Feedback
             _events.AddListener<OnModuleDamagedGameEvent>(OnModuleDamaged);
             _events.AddListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
             _events.AddListener<OnModuleExplodedGameEvent>(OnModuleExploded);
+            _events.AddListener<OnObstacleHitGameEvent>(OnObstacleHit);
             _events.AddListener<OnReactorAlarmGameEvent>(OnReactorAlarm);
             _events.AddListener<OnLevelFinishedGameEvent>(OnLevelFinished);
         }
@@ -43,6 +43,7 @@ namespace SpaceDefence.Feedback
             _events.RemoveListener<OnModuleDamagedGameEvent>(OnModuleDamaged);
             _events.RemoveListener<OnModuleDestroyedGameEvent>(OnModuleDestroyed);
             _events.RemoveListener<OnModuleExplodedGameEvent>(OnModuleExploded);
+            _events.RemoveListener<OnObstacleHitGameEvent>(OnObstacleHit);
             _events.RemoveListener<OnReactorAlarmGameEvent>(OnReactorAlarm);
             _events.RemoveListener<OnLevelFinishedGameEvent>(OnLevelFinished);
         }
@@ -56,11 +57,7 @@ namespace SpaceDefence.Feedback
         {
             Vector3 contactPosition = message.Position - message.HitDirection * 0.5f + Vector3.up * EffectHeight;
 
-            if (message.IsBlast)
-            {
-                _vfx.Play(VfxId.BlastDamage, message.Position + Vector3.up * DamageTextHeight, $"−{message.Damage}");
-            }
-            else
+            if (!message.IsBlast)
             {
                 _audio.Play(SoundId.Hit);
                 _vfx.Play(VfxId.ModuleHit, contactPosition);
@@ -86,6 +83,13 @@ namespace SpaceDefence.Feedback
             _vfx.Play(VfxId.BlastWave, message.Position + Vector3.up * 0.5f);
             _audio.Play(SoundId.WeakExploded);
             _cameraView.Shake();
+        }
+
+        private void OnObstacleHit(OnObstacleHitGameEvent message)
+        {
+            _vfx.Play(VfxId.PropHit, message.Position);
+            _audio.Play(SoundId.Hit);
+            message.Obstacle.PlayHit();
         }
 
         private void OnReactorAlarm(OnReactorAlarmGameEvent message)

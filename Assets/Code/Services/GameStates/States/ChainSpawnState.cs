@@ -1,8 +1,9 @@
 using SpaceDefence.Chain;
-using SpaceDefence.Configs;
 using SpaceDefence.Core;
 using SpaceDefence.Events;
 using SpaceDefence.Turret;
+using SpaceDefence.Upgrades;
+using SpaceDefence.Waves;
 
 namespace SpaceDefence.GameStates
 {
@@ -11,7 +12,8 @@ namespace SpaceDefence.GameStates
         private readonly ICoreInfrastructure _coreInfrastructure;
         private readonly IChainSpawnService _chain;
         private readonly ITurretService _turret;
-        private readonly LevelConfig _levelConfig;
+        private readonly IWaveService _waves;
+        private readonly IUpgradeService _upgrades;
         private readonly IEventsService _events;
         private readonly IGameStatesService _gameStates;
 
@@ -21,14 +23,16 @@ namespace SpaceDefence.GameStates
             ICoreInfrastructure coreInfrastructure,
             IChainSpawnService chain,
             ITurretService turret,
-            LevelConfig levelConfig,
+            IWaveService waves,
+            IUpgradeService upgrades,
             IEventsService events,
             IGameStatesService gameStates)
         {
             _coreInfrastructure = coreInfrastructure;
             _chain = chain;
             _turret = turret;
-            _levelConfig = levelConfig;
+            _waves = waves;
+            _upgrades = upgrades;
             _events = events;
             _gameStates = gameStates;
         }
@@ -36,9 +40,10 @@ namespace SpaceDefence.GameStates
         public void OnStarted()
         {
             _coreInfrastructure.ResetLevel();
+            _upgrades.RefillShield();
             _chain.SpawnChain();
             _turret.AimAt(_chain.AliveModules[0].Position);
-            _events.SendMessage(new OnLevelStartedGameEvent(_levelConfig.Chain));
+            _events.SendMessage(new OnLevelStartedGameEvent());
             _gameStates.SwitchState(GameStateTypes.PlayLevelState);
         }
 

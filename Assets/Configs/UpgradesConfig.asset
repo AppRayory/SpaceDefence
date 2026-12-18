@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 254ba7651d82bae4a9f2bcd7baadd529, type: 3}
+  m_Name: UpgradesConfig
+  m_EditorClassIdentifier: 
+  _entries:
+  - Id: 0
+    Title: Rapid Fire
+    Description: +{0}% fire rate
+    Icon: {fileID: 21300000, guid: 52d354fc99142194596fb4d3e091f243, type: 3}
+    Tint: {r: 0.3019608, g: 0.78431374, b: 0.8784314, a: 1}
+    MaxLevel: 5
+    Step: 0.2
+  - Id: 1
+    Title: Heavy Plasma
+    Description: +{0}% damage
+    Icon: {fileID: 21300000, guid: e1f8b7a0db7f4aa4289d5bbdbda8f02d, type: 3}
+    Tint: {r: 0.54901963, g: 0.5882353, b: 0.9411765, a: 1}
+    MaxLevel: 4
+    Step: 0.25
+  - Id: 2
+    Title: Spread Shot
+    Description: +{0} bolts per shot
+    Icon: {fileID: 21300000, guid: 75ae1887628ac634ba59b8ac71177761, type: 3}
+    Tint: {r: 1, g: 0.6901961, b: 0.23529412, a: 1}
+    MaxLevel: 2
+    Step: 1
+  - Id: 3
+    Title: Piercing Shot
+    Description: Bolts pierce +{0} robot
+    Icon: {fileID: 21300000, guid: 2de9ef452070397488f4e2407fb42913, type: 3}
+    Tint: {r: 0.47058824, g: 0.47058824, b: 0.9019608, a: 1}
+    MaxLevel: 2
+    Step: 1
+  - Id: 4
+    Title: Chain Reaction
+    Description: +{0}% weak spot blast
+    Icon: {fileID: 21300000, guid: 0d11bec5603bb2c429601fa61903b627, type: 3}
+    Tint: {r: 1, g: 0.3529412, b: 0.3137255, a: 1}
+    MaxLevel: 3
+    Step: 0.5
+  - Id: 5
+    Title: Weak Spot Scanner
+    Description: +{0}% damage to weak spots
+    Icon: {fileID: 21300000, guid: 0d3b19a5cf6179f41b8f752ee6a960b4, type: 3}
+    Tint: {r: 0.9411765, g: 0.39215687, b: 0.54901963, a: 1}
+    MaxLevel: 2
+    Step: 1
+  - Id: 6
+    Title: Cryo Rounds
+    Description: Hits slow robots by +{0}%
+    Icon: {fileID: 21300000, guid: 89229a462876eee4f907ea0c22dd4a9f, type: 3}
+    Tint: {r: 0.3529412, g: 0.74509805, b: 0.98039216, a: 1}
+    MaxLevel: 3
+    Step: 0.15
+  - Id: 7
+    Title: Ricochet
+    Description: Bolts bounce to +{0} robot
+    Icon: {fileID: 21300000, guid: 53466a6208f64f549b32a40f8eacf792, type: 3}
+    Tint: {r: 0.27450982, g: 0.74509805, b: 0.5882353, a: 1}
+    MaxLevel: 2
+    Step: 1
+  - Id: 8
+    Title: Reactor Shield
+    Description: +{0} reactor shield per wave
+    Icon: {fileID: 21300000, guid: 1e4313a2e53767247b8c480cc1f73bb0, type: 3}
+    Tint: {r: 0.43137255, g: 0.50980395, b: 0.8627451, a: 1}
+    MaxLevel: 3
+    Step: 1
+  - Id: 9
+    Title: Overcharge
+    Description: Every {0}th shot deals x{1}
+    Icon: {fileID: 21300000, guid: 2b1c72fa380a8ed4d83dece6e51ee9b1, type: 3}
+    Tint: {r: 0.98039216, g: 0.5882353, b: 0.15686275, a: 1}
+    MaxLevel: 3
+    Step: 1
+  _offerCount: 3
+  _spreadAngle: 6
+  _cryoDuration: 2
+  _ricochetRange: 12
+  _ricochetMinDistance: 3
+  _overchargeBaseInterval: 7
+  _powerShotDamage: 4
+  _powerShotScale: 1.8

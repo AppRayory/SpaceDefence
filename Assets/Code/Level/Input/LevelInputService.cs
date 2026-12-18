@@ -1,5 +1,4 @@
 using System;
-using SpaceDefence.Events;
 using SpaceDefence.Updater;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,7 +11,6 @@ namespace SpaceDefence.PlayerInput
     {
         private const int NoTouch = -1;
 
-        private readonly IEventsService _events;
         private int _activeTouchId = NoTouch;
         private bool _isMouseHeld;
         private bool _isEnabled;
@@ -21,11 +19,6 @@ namespace SpaceDefence.PlayerInput
 
         public bool IsHolding => _isEnabled && (_activeTouchId != NoTouch || _isMouseHeld);
         public Vector2 ScreenPosition { get; private set; }
-
-        public LevelInputService(IEventsService events)
-        {
-            _events = events;
-        }
 
         public void Initialize()
         {
@@ -52,8 +45,6 @@ namespace SpaceDefence.PlayerInput
 
             if (!wasHolding && IsHolding)
                 HoldStarted?.Invoke();
-
-            _events.SendMessage(new OnAimPointerGameEvent(IsHolding, ScreenPosition));
         }
 
         private void UpdateTouch()

@@ -38,7 +38,6 @@ namespace SpaceDefence.GameStates
         public void OnStarted()
         {
             _uiService.HideView(UIViewTypes.Loading);
-            _uiService.ShowView(UIViewTypes.Hud);
             _input.SetEnabled(true);
             _turret.SetActive(true);
             _updater.SetRunning(true);
@@ -65,7 +64,7 @@ namespace SpaceDefence.GameStates
 
         public bool CanSwitchState(GameStateTypes newState)
         {
-            return newState == GameStateTypes.LevelResultState;
+            return newState == GameStateTypes.LevelResultState || newState == GameStateTypes.UpgradeState;
         }
 
         private void OnFirstTouch()

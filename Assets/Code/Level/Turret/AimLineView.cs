@@ -7,24 +7,22 @@ namespace SpaceDefence.Turret
 {
     public sealed class AimLineView : MonoBehaviour
     {
-        private const int MaxDotCount = 50;
-        private const float DotStep = 0.66f;
-        private const float DotScrollSpeed = 2.2f;
-        private const float DotRadius = 0.075f;
-        private const float DistanceGrowth = 0.05f;
-        private const float DotHeight = 0.4f;
-        private const float StartOffset = 0.25f;
-        private const float ReticleGrowth = 0.03f;
+        private const float GroundPitch = 90f;
+        private const float MinBeamLength = 0.01f;
 
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int BeamLengthId = Shader.PropertyToID("_BeamLength");
+        private static readonly int EndFadeId = Shader.PropertyToID("_EndFade");
+        private static readonly int AlphaId = Shader.PropertyToID("_Alpha");
 
-        [SerializeField] private Mesh _dotMesh;
-        [SerializeField] private Material _dotMaterial;
-        [SerializeField] private Transform _reticle;
-        [SerializeField] private Color _color = Color.cyan;
+        [SerializeField] private Renderer _beam;
+        [SerializeField] private Renderer _impact;
+        [SerializeField, Min(0.01f)] private float _beamWidth = 0.8f;
+        [SerializeField, Min(0.01f)] private float _impactSize = 3.2f;
+        [SerializeField] private float _height = 0.4f;
+        [SerializeField, Min(0.01f)] private float _hitEndFade = 0.1f;
+        [SerializeField, Min(0.01f)] private float _missEndFade = 5f;
         [SerializeField, Range(0f, 1f)] private float _idleAlpha = 0.5f;
 
-        private readonly Matrix4x4[] _matrices = new Matrix4x4[MaxDotCount];
         private MaterialPropertyBlock _properties;
         private ITurretService _turret;
         private TurretConfig _turretConfig;
@@ -41,47 +39,50 @@ namespace SpaceDefence.Turret
 
         private void LateUpdate()
         {
-            if (_reticle.gameObject.activeSelf != _turret.IsActive)
-                _reticle.gameObject.SetActive(_turret.IsActive);
-
-            if (!_turret.IsActive)
+            bool isActive = _turret.IsActive;
+            _beam.enabled = isActive;
+            _impact.enabled = isActive && _turret.HasAimContact;
+            if (!isActive)
                 return;
 
-            UpdateReticle();
-            DrawDots();
+            UpdateBeam();
+            UpdateImpact();
         }
 
-        private void UpdateReticle()
+        private void UpdateBeam()
         {
-            float scale = (_turret.HasTarget ? 1.15f : 0.8f) * (1f + _turret.AimLength * ReticleGrowth);
-            _reticle.position = _anchors.TurretPosition + _turret.AimDirection * _turret.AimLength + Vector3.up * 0.3f;
-            _reticle.localScale = Vector3.one * scale;
+            float length = Mathf.Max(MinBeamLength, _turret.AimLength - _turretConfig.MuzzleDistance);
+            Transform beam = _beam.transform;
+            beam.SetPositionAndRotation(
+                GetPoint(_turretConfig.MuzzleDistance + length * 0.5f),
+                Quaternion.LookRotation(_turret.AimDirection) * Quaternion.Euler(GroundPitch, 0f, 0f));
+            beam.localScale = new Vector3(_beamWidth, length, 1f);
+
+            _properties.SetFloat(BeamLengthId, length);
+            _properties.SetFloat(EndFadeId, _turret.HasAimContact ? _hitEndFade : _missEndFade);
+            _properties.SetFloat(AlphaId, GetAlpha());
+            _beam.SetPropertyBlock(_properties);
         }
 
-        private void DrawDots()
+        private void UpdateImpact()
         {
-            int count = 0;
-            float scroll = Mathf.Repeat(Time.time * DotScrollSpeed, 1f);
-
-            for (int index = 0; index < MaxDotCount; index++)
-            {
-                float distance = _turretConfig.MuzzleDistance + StartOffset + (index + scroll) * DotStep;
-                if (distance > _turret.AimLength - StartOffset)
-                    break;
-
-                Vector3 position = _anchors.TurretPosition + _turret.AimDirection * distance + Vector3.up * DotHeight;
-                float radius = DotRadius * (1f + distance * DistanceGrowth);
-                _matrices[count] = Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * radius);
-                count++;
-            }
-
-            if (count == 0)
+            if (!_turret.HasAimContact)
                 return;
 
-            Color color = _color;
-            color.a *= _turret.IsFiring ? 1f : _idleAlpha;
-            _properties.SetColor(BaseColorId, color);
-            Graphics.DrawMeshInstanced(_dotMesh, 0, _dotMaterial, _matrices, count, _properties, UnityEngine.Rendering.ShadowCastingMode.Off, false);
+            Transform impact = _impact.transform;
+            impact.SetPositionAndRotation(GetPoint(_turret.AimLength), Quaternion.Euler(GroundPitch, 0f, 0f));
+            impact.localScale = new Vector3(_impactSize, _impactSize, 1f);
+            _impact.SetPropertyBlock(_properties);
+        }
+
+        private Vector3 GetPoint(float distance)
+        {
+            return _anchors.TurretPosition + _turret.AimDirection * distance + Vector3.up * _height;
+        }
+
+        private float GetAlpha()
+        {
+            return _turret.IsFiring ? 1f : _idleAlpha;
         }
     }
 }

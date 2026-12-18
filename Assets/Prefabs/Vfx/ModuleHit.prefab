@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07bfd2510e0210e4e83463b6870fd58c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _duration: 0.65000004
+  _duration: 1.1
   _particles:
   - {fileID: 5629496458595167890}
   _animation: {fileID: 0}
@@ -167,8 +167,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.55
-      minScalar: 0.275
+      scalar: 1.05
+      minScalar: 0.5
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -338,8 +338,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.162
-      minScalar: 0.066
+      scalar: 0.105299994
+      minScalar: 0.0429
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -1260,7 +1260,7 @@ ParticleSystem:
     x:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 6
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1313,7 +1313,7 @@ ParticleSystem:
     y:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 4.2
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1365,8 +1365,8 @@ ParticleSystem:
         m_RotationOrder: 4
     curve:
       serializedVersion: 2
-      minMaxState: 3
-      scalar: 5
+      minMaxState: 0
+      scalar: 0
       minScalar: -5
       maxCurve:
         serializedVersion: 2
@@ -1416,7 +1416,7 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    separateAxes: 0
+    separateAxes: 1
   ColorModule:
     enabled: 0
     gradient:
@@ -4884,7 +4884,7 @@ ParticleSystemRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4466928514996418365}
   m_Enabled: 1
-  m_CastShadows: 0
+  m_CastShadows: 1
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0

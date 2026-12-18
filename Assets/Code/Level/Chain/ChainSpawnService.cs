@@ -3,6 +3,8 @@ using SpaceDefence.Configs;
 using SpaceDefence.Events;
 using SpaceDefence.Route;
 using SpaceDefence.Updater;
+using SpaceDefence.Upgrades;
+using SpaceDefence.Waves;
 using UnityEngine;
 using Zenject;
 
@@ -13,16 +15,21 @@ namespace SpaceDefence.Chain
         public const string RootId = "ModulesRoot";
 
         private const float TurnLookAhead = 1.2f;
+        private const float EntrySlowdownDistance = 3f;
 
         private readonly LevelConfig _levelConfig;
         private readonly ModulesConfig _modulesConfig;
         private readonly IRouteService _route;
+        private readonly IWaveService _waves;
+        private readonly IUpgradeService _upgrades;
         private readonly IEventsService _events;
         private readonly ModuleObjectPool _pool;
         private readonly List<ModuleInstance> _modules = new List<ModuleInstance>();
         private readonly List<ModuleInstance> _aliveModules = new List<ModuleInstance>();
         private readonly Queue<ModuleDamage> _pendingDamage = new Queue<ModuleDamage>();
         private float _headDistance;
+        private float _slow;
+        private float _slowTime;
         private bool _isMoving;
 
         public IReadOnlyList<ModuleInstance> Modules => _modules;
@@ -33,6 +40,8 @@ namespace SpaceDefence.Chain
             LevelConfig levelConfig,
             ModulesConfig modulesConfig,
             IRouteService route,
+            IWaveService waves,
+            IUpgradeService upgrades,
             IEventsService events,
             DiContainer container,
             [Inject(Id = RootId)] Transform root)
@@ -40,6 +49,8 @@ namespace SpaceDefence.Chain
             _levelConfig = levelConfig;
             _modulesConfig = modulesConfig;
             _route = route;
+            _waves = waves;
+            _upgrades = upgrades;
             _events = events;
             _pool = new ModuleObjectPool(container, modulesConfig, root);
         }
@@ -49,16 +60,25 @@ namespace SpaceDefence.Chain
             _pool.Prewarm();
         }
 
+        public bool IsInTunnel(ModuleInstance module)
+        {
+            return GetModuleDistance(module.Index) < _levelConfig.TunnelExitDistance - module.Setup.HitRadius * 0.5f;
+        }
+
         public void SpawnChain()
         {
-            _headDistance = _levelConfig.StartHeadDistance;
+            _headDistance = _levelConfig.SpawnHeadDistance;
+            ModuleType[] chain = _waves.CurrentWave.Chain;
 
-            for (int index = 0; index < _levelConfig.Chain.Count; index++)
+            for (int index = 0; index < chain.Length; index++)
             {
-                ModuleType type = _levelConfig.Chain[index];
+                ModuleType type = chain[index];
                 ModuleInstance module = _pool.Rent(type);
                 RoutePose pose = _route.Evaluate(GetModuleDistance(index));
-                module.Activate(index, _modulesConfig.GetSetup(type), pose, GetTurn(index, pose), _pool.Return);
+                ModuleSetup setup = _modulesConfig.GetSetup(type);
+                int maxHitPoints = Mathf.Max(1, Mathf.RoundToInt(setup.MaxHitPoints * _waves.CurrentWave.HitPointsMultiplier));
+                module.Activate(index, setup, maxHitPoints, pose, GetTurn(index, pose), _pool.Return);
+                module.View.SetInTunnel(IsInTunnel(module));
                 _modules.Add(module);
                 _aliveModules.Add(module);
             }
@@ -73,6 +93,8 @@ namespace SpaceDefence.Chain
             _aliveModules.Clear();
             _pendingDamage.Clear();
             _isMoving = false;
+            _slow = 0f;
+            _slowTime = 0f;
         }
 
         public void SetMoving(bool isMoving)
@@ -96,15 +118,20 @@ namespace SpaceDefence.Chain
 
         public void OnUpdate(float deltaTime)
         {
-            if (!_isMoving)
-                return;
+            float remainingEntry = _levelConfig.StartHeadDistance - _headDistance;
 
-            _headDistance += _levelConfig.ChainSpeed * deltaTime;
+            if (remainingEntry > 0f)
+                _headDistance += Mathf.Min(remainingEntry, GetEntrySpeed(remainingEntry) * deltaTime);
+            else if (_isMoving)
+                _headDistance += GetWaveSpeed() * (1f - GetSlow(deltaTime)) * deltaTime;
+            else
+                return;
 
             foreach (ModuleInstance module in _aliveModules)
             {
                 RoutePose pose = _route.Evaluate(GetModuleDistance(module.Index));
                 module.SetPose(pose, GetTurn(module.Index, pose));
+                module.View.SetInTunnel(IsInTunnel(module));
             }
         }
 
@@ -117,6 +144,18 @@ namespace SpaceDefence.Chain
 
             while (_pendingDamage.Count > 0)
                 ResolveDamage(_pendingDamage.Dequeue());
+        }
+
+        public void ApplySlow(float amount, float duration)
+        {
+            _slow = Mathf.Clamp01(amount);
+            _slowTime = duration;
+        }
+
+        private float GetSlow(float deltaTime)
+        {
+            _slowTime = Mathf.Max(0f, _slowTime - deltaTime);
+            return _slowTime > 0f ? _slow : 0f;
         }
 
         private void ResolveDamage(ModuleDamage damage)
@@ -162,7 +201,19 @@ namespace SpaceDefence.Chain
                 return;
 
             Vector3 direction = (_modules[neighbourIndex].Position - source.Position).normalized;
-            _pendingDamage.Enqueue(new ModuleDamage(neighbourIndex, source.Setup.NeighbourBlastDamage, direction, true));
+            float blastScale = _waves.CurrentWave.HitPointsMultiplier * (1f + _upgrades.GetBonus(UpgradeId.ChainReaction));
+            int blastDamage = Mathf.RoundToInt(source.Setup.NeighbourBlastDamage * blastScale);
+            _pendingDamage.Enqueue(new ModuleDamage(neighbourIndex, blastDamage, direction, true));
+        }
+
+        private float GetEntrySpeed(float remainingEntry)
+        {
+            return Mathf.Lerp(GetWaveSpeed(), _levelConfig.EntrySpeed, remainingEntry / EntrySlowdownDistance);
+        }
+
+        private float GetWaveSpeed()
+        {
+            return _levelConfig.ChainSpeed * _waves.CurrentWave.SpeedMultiplier;
         }
 
         private float GetModuleDistance(int index)

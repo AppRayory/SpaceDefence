@@ -5,6 +5,7 @@ using SpaceDefence.Events;
 using SpaceDefence.PlayerInput;
 using SpaceDefence.Projectiles;
 using SpaceDefence.Updater;
+using SpaceDefence.Upgrades;
 using UnityEngine;
 
 namespace SpaceDefence.Turret
@@ -14,39 +15,49 @@ namespace SpaceDefence.Turret
         private const float MinConvergenceDistance = 4f;
 
         private readonly TurretConfig _turretConfig;
+        private readonly UpgradesConfig _upgradesConfig;
         private readonly LevelAnchors _anchors;
         private readonly AimProjector _aimProjector;
         private readonly ILevelInputService _input;
         private readonly IProjectileService _projectiles;
         private readonly IModuleHitResolver _hitResolver;
+        private readonly IObstacleHitResolver _obstacleResolver;
+        private readonly IUpgradeService _upgrades;
         private readonly IEventsService _events;
         private ModuleInstance _target;
         private float _yaw;
         private float _targetYaw;
         private float _cooldown;
         private int _barrelIndex;
+        private int _shotCount;
 
         public bool IsActive { get; private set; }
         public bool IsFiring => IsActive && _input.IsHolding;
-        public bool HasTarget => _target != null;
+        public bool HasAimContact { get; private set; }
         public float AimLength { get; private set; }
         public Vector3 AimDirection => Quaternion.Euler(0f, _yaw, 0f) * Vector3.forward;
 
         public TurretService(
             TurretConfig turretConfig,
+            UpgradesConfig upgradesConfig,
             LevelAnchors anchors,
             AimProjector aimProjector,
             ILevelInputService input,
             IProjectileService projectiles,
             IModuleHitResolver hitResolver,
+            IObstacleHitResolver obstacleResolver,
+            IUpgradeService upgrades,
             IEventsService events)
         {
             _turretConfig = turretConfig;
+            _upgradesConfig = upgradesConfig;
             _anchors = anchors;
             _aimProjector = aimProjector;
             _input = input;
             _projectiles = projectiles;
             _hitResolver = hitResolver;
+            _obstacleResolver = obstacleResolver;
+            _upgrades = upgrades;
             _events = events;
         }
 
@@ -67,6 +78,7 @@ namespace SpaceDefence.Turret
         {
             _cooldown = 0f;
             _barrelIndex = 0;
+            _shotCount = 0;
             SetTarget(null);
         }
 
@@ -100,7 +112,7 @@ namespace SpaceDefence.Turret
             if (_cooldown > 0f)
                 return;
 
-            _cooldown += _turretConfig.FireInterval;
+            _cooldown += _turretConfig.FireInterval / (1f + _upgrades.GetBonus(UpgradeId.RapidFire));
             Fire();
         }
 
@@ -109,9 +121,27 @@ namespace SpaceDefence.Turret
             Vector3 barrelOffset = Vector3.Cross(Vector3.up, AimDirection) * _anchors.BarrelOffsets[_barrelIndex];
             Vector3 muzzlePosition = _anchors.TurretPosition + AimDirection * _turretConfig.MuzzleDistance + barrelOffset;
             Vector3 aimPosition = _anchors.TurretPosition + AimDirection * Mathf.Max(AimLength, MinConvergenceDistance);
-            _projectiles.Spawn(_turretConfig.Projectile, muzzlePosition, (aimPosition - muzzlePosition).normalized);
+            Vector3 direction = (aimPosition - muzzlePosition).normalized;
+            bool isPowerShot = IsPowerShot();
+            _projectiles.Spawn(_turretConfig.Projectile, muzzlePosition, direction, isPowerShot);
+
+            int spreadPairs = _upgrades.GetLevel(UpgradeId.SpreadShot);
+            for (int pair = 1; pair <= spreadPairs; pair++)
+            {
+                float angle = _upgradesConfig.SpreadAngle * pair;
+                _projectiles.Spawn(_turretConfig.Projectile, muzzlePosition, Quaternion.Euler(0f, angle, 0f) * direction, isPowerShot);
+                _projectiles.Spawn(_turretConfig.Projectile, muzzlePosition, Quaternion.Euler(0f, -angle, 0f) * direction, isPowerShot);
+            }
+
             _events.SendMessage(new OnShotFiredGameEvent(_barrelIndex));
             _barrelIndex = (_barrelIndex + 1) % _anchors.BarrelOffsets.Count;
+        }
+
+        private bool IsPowerShot()
+        {
+            _shotCount++;
+            int level = _upgrades.GetLevel(UpgradeId.Overcharge);
+            return level > 0 && _shotCount % _upgradesConfig.GetOverchargeInterval(level) == 0;
         }
 
         private void UpdateAimLine()
@@ -120,8 +150,12 @@ namespace SpaceDefence.Turret
             Vector3 from = _anchors.TurretPosition + AimDirection * _turretConfig.MuzzleDistance;
             Vector3 to = _anchors.TurretPosition + AimDirection * maxLength;
             bool hasHit = _hitResolver.TryFindFirst(from, to, out ModuleHit hit);
-            SetTarget(hasHit ? hit.Module : null);
-            AimLength = hasHit ? Mathf.Lerp(_turretConfig.MuzzleDistance, maxLength, hit.Fraction) : maxLength;
+            bool isBlocked = _obstacleResolver.TryFindFirst(from, to, out ObstacleHit obstacleHit) && (!hasHit || obstacleHit.Fraction < hit.Fraction);
+            float fraction = isBlocked ? obstacleHit.Fraction : hit.Fraction;
+
+            HasAimContact = hasHit || isBlocked;
+            SetTarget(hasHit && !isBlocked ? hit.Module : null);
+            AimLength = HasAimContact ? Mathf.Lerp(_turretConfig.MuzzleDistance, maxLength, fraction) : maxLength;
         }
 
         private void SetTarget(ModuleInstance target)

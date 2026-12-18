@@ -9,6 +9,8 @@ namespace SpaceDefence.Chain
         IReadOnlyList<ModuleInstance> AliveModules { get; }
         float LeadDistance { get; }
 
+        bool IsInTunnel(ModuleInstance module);
+
         void SpawnChain();
 
         void DespawnAll();
@@ -20,5 +22,7 @@ namespace SpaceDefence.Chain
         void PlayArrivalHop();
 
         void ApplyDamage(ModuleInstance module, int spawnVersion, int damage, Vector3 direction);
+
+        void ApplySlow(float amount, float duration);
     }
 }

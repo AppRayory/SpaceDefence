@@ -12,8 +12,8 @@ namespace SpaceDefence.Configs
         [Tooltip("Route control points on the ground, X and Z in meters, from the start to the reactor.")]
         [SerializeField] private Vector2[] _routePoints = Array.Empty<Vector2>();
 
-        [Tooltip("Modules from the first to the last one.")]
-        [SerializeField] private ModuleType[] _chain = Array.Empty<ModuleType>();
+        [Tooltip("Waves in the order they come. The level is won when the last wave is destroyed.")]
+        [SerializeField] private WaveSetup[] _waves = Array.Empty<WaveSetup>();
 
         [Tooltip("Chain speed, meters per second.")]
         [SerializeField, Min(0f)] private float _chainSpeed = 0.8f;
@@ -21,7 +21,13 @@ namespace SpaceDefence.Configs
         [Tooltip("Distance between neighbour modules along the route, meters.")]
         [SerializeField, Min(0.1f)] private float _moduleSpacing = 1.5f;
 
-        [Tooltip("Route distance of the first module when the level starts, meters.")]
+        [Tooltip("Route distance of the tunnel mouth the chain rolls out of, meters.")]
+        [SerializeField, Min(0f)] private float _tunnelExitDistance = 9f;
+
+        [Tooltip("Chain speed while it rolls out of the tunnel, meters per second.")]
+        [SerializeField, Min(0f)] private float _entrySpeed = 6f;
+
+        [Tooltip("Route distance where the first module stops after rolling out of the tunnel, meters.")]
         [SerializeField, Min(0f)] private float _startHeadDistance = 26f;
 
         [Tooltip("A module reaches the reactor this far before the end of the route, meters.")]
@@ -37,9 +43,12 @@ namespace SpaceDefence.Configs
         [SerializeField] private bool _waitForFirstTouch = true;
 
         public IReadOnlyList<Vector2> RoutePoints => _routePoints;
-        public IReadOnlyList<ModuleType> Chain => _chain;
+        public IReadOnlyList<WaveSetup> Waves => _waves;
         public float ChainSpeed => _chainSpeed;
         public float ModuleSpacing => _moduleSpacing;
+        public float TunnelExitDistance => _tunnelExitDistance;
+        public float EntrySpeed => _entrySpeed;
+        public float SpawnHeadDistance => _tunnelExitDistance - _moduleSpacing;
         public float StartHeadDistance => _startHeadDistance;
         public float ReactorStopOffset => _reactorStopOffset;
         public float DangerStartDistance => _dangerStartDistance;

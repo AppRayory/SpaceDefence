@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using SpaceDefence.Configs;
 using SpaceDefence.Core;
+using SpaceDefence.Environment;
 using SpaceDefence.Events;
 using SpaceDefence.Turret;
 using UnityEditor;
@@ -32,7 +33,7 @@ namespace SpaceDefence.Tests
             Camera camera = _cameraObject.AddComponent<Camera>();
             FakeLevelInputService input = new FakeLevelInputService { ScreenPosition = camera.pixelRect.center };
             AimProjector aimProjector = new AimProjector(camera, _config);
-            _turret = new TurretService(_config, _anchors, aimProjector, input, _projectiles, _world.HitResolver, _world.Events);
+            _turret = new TurretService(_config, _world.UpgradesConfig, _anchors, aimProjector, input, _projectiles, _world.HitResolver, _world.ObstacleResolver, _world.Upgrades, _world.Events);
             _world.Events.AddListener<OnShotFiredGameEvent>(OnShotFired);
             input.Hold();
         }
@@ -71,6 +72,27 @@ namespace SpaceDefence.Tests
         }
 
         [Test]
+        public void AimLine_StopsAtObstacle()
+        {
+            _world.Chain.DespawnAll();
+            _turret.OnUpdate(0.01f);
+            Assert.IsFalse(_turret.HasAimContact);
+            Assert.AreEqual(_config.AimLineMaxLength, _turret.AimLength, 0.001f);
+
+            GameObject obstacleObject = new GameObject("Obstacle");
+            ObstacleView obstacle = obstacleObject.AddComponent<ObstacleView>();
+            obstacleObject.transform.position = _anchors.TurretPosition + _turret.AimDirection * 6f;
+            _world.Obstacles.Add(obstacle);
+            _turret.OnUpdate(0.01f);
+            bool hasContact = _turret.HasAimContact;
+            float expectedLength = 6f - obstacle.HitRadius;
+            Object.DestroyImmediate(obstacleObject);
+
+            Assert.IsTrue(hasContact);
+            Assert.AreEqual(expectedLength, _turret.AimLength, 0.01f);
+        }
+
+        [Test]
         public void ResetFire_StartsFromFirstBarrel()
         {
             FireShots(1);
@@ -79,6 +101,40 @@ namespace SpaceDefence.Tests
             FireShots(1);
 
             CollectionAssert.AreEqual(new[] { 0, 0 }, _firedBarrels);
+        }
+
+        [Test]
+        public void SpreadShot_FiresFanOfThreeBolts()
+        {
+            _world.Upgrades.Apply(UpgradeId.SpreadShot);
+
+            FireShots(1);
+
+            Assert.AreEqual(3, _projectiles.Directions.Count);
+            float angle = Vector3.Angle(_projectiles.Directions[1], _projectiles.Directions[2]);
+            Assert.AreEqual(_world.UpgradesConfig.SpreadAngle * 2f, angle, 0.1f);
+        }
+
+        [Test]
+        public void Overcharge_MakesEverySixthShotPowerShot()
+        {
+            _world.Upgrades.Apply(UpgradeId.Overcharge);
+
+            FireShots(12);
+
+            for (int shot = 0; shot < 12; shot++)
+                Assert.AreEqual((shot + 1) % 6 == 0, _projectiles.PowerShots[shot]);
+        }
+
+        [Test]
+        public void RapidFire_ShortensFireInterval()
+        {
+            _world.Upgrades.Apply(UpgradeId.RapidFire);
+
+            for (int frame = 0; frame < 90; frame++)
+                _turret.OnUpdate(0.01f);
+
+            Assert.AreEqual(6, _projectiles.Directions.Count);
         }
 
         private void FireShots(int count)

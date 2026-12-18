@@ -14,15 +14,15 @@ namespace SpaceDefence.Projectiles
 
         public bool TryFindFirst(Vector3 from, Vector3 to, out ModuleHit hit)
         {
-            return TryFind(from, to, false, out hit);
+            return TryFind(from, to, false, null, out hit);
         }
 
-        public bool TryFindFirstDuringStep(Vector3 from, Vector3 to, out ModuleHit hit)
+        public bool TryFindFirstDuringStep(Vector3 from, Vector3 to, ModuleInstance ignored, out ModuleHit hit)
         {
-            return TryFind(from, to, true, out hit);
+            return TryFind(from, to, true, ignored, out hit);
         }
 
-        private bool TryFind(Vector3 from, Vector3 to, bool includeModuleMotion, out ModuleHit hit)
+        private bool TryFind(Vector3 from, Vector3 to, bool includeModuleMotion, ModuleInstance ignored, out ModuleHit hit)
         {
             hit = default;
             bool hasHit = false;
@@ -30,6 +30,9 @@ namespace SpaceDefence.Projectiles
             for (int index = 0; index < _chain.AliveModules.Count; index++)
             {
                 ModuleInstance module = _chain.AliveModules[index];
+                if (module == ignored || _chain.IsInTunnel(module))
+                    continue;
+
                 Vector3 center = includeModuleMotion ? module.PreviousPosition : module.Position;
                 Vector3 relativeTo = to - (module.Position - center);
                 if (!SegmentCircle.TryIntersect(from, relativeTo, center, module.Setup.HitRadius, out float fraction))
