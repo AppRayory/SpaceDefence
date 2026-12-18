@@ -1,6 +1,6 @@
 # Space Defence
 
-A single-level 2D mobile shooter. Chains of robots roll out of a tunnel and move along a winding route towards the reactor. The level has eleven waves, one more than there are upgrade cards: the first has 7 robots, and every next wave adds 2 more. Robots also get tougher and 10% faster with every wave, so the last one moves twice as fast as the first. The player aims the turret with one finger, and it fires for as long as the finger is held down.
+A single-level 3D mobile shooter. Chains of robots roll out of a tunnel and move along a winding route towards the reactor. The level has eleven waves, one more than there are upgrade cards: the first has 7 robots, and every next wave adds 2 more. Robots also get tougher and 10% faster with every wave, so the last one moves twice as fast as the first. The player aims the turret with one finger, and it fires for as long as the finger is held down.
 
 - **Win:** every module of the last wave is destroyed.
 - **Between waves:** the player picks one of three turret upgrades. The cards are dealt as a fan: tap or swipe to look at a card, tap the centred card again to take it. There are ten upgrades, such as fire rate, damage, a spread volley, piercing and ricochet bolts, slowing cryo hits and a reactor shield. Every choice includes at least one card the player does not have yet, so all ten can be collected before the last wave. Upgrades last until the level restarts.
